@@ -2,7 +2,6 @@ import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
   LucideAngularModule, 
-  LayoutDashboard, 
   MonitorPlay, 
   Trophy, 
   Users, 
@@ -53,7 +52,6 @@ export class SidebarComponent {
 
   readonly navItems: NavItem[] = [
     { label: 'Profile', icon: UserIcon, route: '/profile' },
-    { label: 'Dashboard', icon: LayoutDashboard },
     { label: 'Analytics', icon: BarChart2, route: '/analytics' },
     { label: 'Rooms', icon: MonitorPlay, route: '/rooms' },
     { label: 'Leaderboard', icon: Trophy },
