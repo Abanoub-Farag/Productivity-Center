@@ -38,21 +38,21 @@ public class TimerSessionAnalyticsService {
         List<DailyFocusDto> daily = timerSessionRepository
                 .findDailyFocusBreakdown(userId, from, to)
                 .stream()
-                .map(p -> new DailyFocusDto(p.getDate().toLocalDate(), p.getFocusSeconds()))
+                .map(p -> new DailyFocusDto(p.getDate(), p.getFocusSeconds()))
                 .toList();
 
         // ── Weekly breakdown ──────────────────────────────────────────────────────
         List<WeeklyFocusDto> weekly = timerSessionRepository
                 .findWeeklyFocusBreakdown(userId, from, to)
                 .stream()
-                .map(p -> new WeeklyFocusDto(p.getDate().toLocalDate(), p.getFocusSeconds()))
+                .map(p -> new WeeklyFocusDto(p.getDate(), p.getFocusSeconds()))
                 .toList();
 
         // ── Monthly breakdown ─────────────────────────────────────────────────────
         List<MonthlyFocusDto> monthly = timerSessionRepository
                 .findMonthlyFocusBreakdown(userId, from, to)
                 .stream()
-                .map(p -> new MonthlyFocusDto(p.getDate().toLocalDate(), p.getFocusSeconds()))
+                .map(p -> new MonthlyFocusDto(p.getDate(), p.getFocusSeconds()))
                 .toList();
 
         // ── Per-room breakdown ────────────────────────────────────────────────────

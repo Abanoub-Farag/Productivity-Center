@@ -39,7 +39,7 @@ public class TaskAnalyticsService {
         List<DailyTaskCountDto> daily = taskRepository
                 .findDailyTaskBreakdown(userId, from, to)
                 .stream()
-                .map(p -> new DailyTaskCountDto(p.getDate().toLocalDate(), p.getCreated(), p.getCompleted()))
+                .map(p -> new DailyTaskCountDto(p.getDate(), p.getCreated(), p.getCompleted()))
                 .toList();
 
         // ── Top-5 oldest pending tasks ────────────────────────────────────────────
