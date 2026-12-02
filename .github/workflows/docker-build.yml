@@ -10,6 +10,16 @@ jobs:
     name: Build Docker Images
     runs-on: ubuntu-latest
 
+    env:
+      DB_NAME: ci_test
+      DB_USER: ci_test
+      DB_PASSWORD: ci_test_password
+      DB_PORT: 5432
+      DB_HOST_PORT: 5432
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_HOST_PORT: 6379
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
