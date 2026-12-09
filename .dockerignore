@@ -1,0 +1,220 @@
+
+# ============================================================
+# 1. Version Control
+# ============================================================
+.git
+.gitignore
+.gitattributes
+.gitmodules
+.github
+.gitlab
+.svn
+.hg
+
+# ============================================================
+# 2. Environment & Secrets
+# ============================================================
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+credentials/
+*.secret
+
+# ============================================================
+# 3. Dependencies
+# ============================================================
+node_modules/
+**/node_modules/
+vendor/
+**/vendor/
+bower_components/
+jspm_packages/
+
+# ============================================================
+# 4. Frontend Build Artifacts
+# ============================================================
+dist/
+**/dist/
+build/
+**/build/
+out/
+**/out/
+.next/
+**/.next/
+.nuxt/
+**/.nuxt/
+.output/
+**/.output/
+.angular/
+**/.angular/
+.parcel-cache/
+**/.parcel-cache/
+.turbo/
+**/.turbo/
+.svelte-kit/
+**/.svelte-kit/
+storybook-static/
+
+# ============================================================
+# 5. Backend Build Artifacts
+# ============================================================
+target/
+**/target/
+bin/
+**/bin/
+obj/
+**/obj/
+publish/
+**/publish/
+coverage/
+**/coverage/
+htmlcov/
+**/htmlcov/
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+**/.mypy_cache/
+.ruff_cache/
+**/.ruff_cache/
+
+# ============================================================
+# 6. Python
+# ============================================================
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+**/*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.pyright/
+**/.pyright/
+
+# ============================================================
+# 7. Java / Maven / Gradle
+# ============================================================
+.gradle/
+**/.gradle/
+.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# ============================================================
+# 8. Node.js / TypeScript
+# ============================================================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.tsbuildinfo
+.npm/
+**/.npm/
+
+# ============================================================
+# 9. Testing & Reports
+# ============================================================
+test-results/
+**/test-results/
+playwright-report/
+**/playwright-report/
+.nyc_output/
+**/.nyc_output/
+junit/
+**/junit/
+*.lcov
+
+# ============================================================
+# 10. IDEs & Editors
+# ============================================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+.settings/
+*.iml
+
+# ============================================================
+# 11. Logs & Temporary Files
+# ============================================================
+logs/
+**/logs/
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+.cache/
+**/.cache/
+
+# ============================================================
+# 12. Local Databases & Runtime Data
+# ============================================================
+*.sqlite
+*.sqlite3
+*.db
+data/
+**/data/
+uploads/
+**/uploads/
+storage/logs/
+storage/framework/cache/
+storage/framework/sessions/
+
+# ============================================================
+# 13. Docker & Infrastructure Local State
+# ============================================================
+.docker/
+docker-data/
+.docker-data/
+volumes/
+**/volumes/
+*.pid
+*.sock
+
+# ============================================================
+# 14. Documentation & Project Metadata
+# ============================================================
+docs/
+documentation/
+*.md
+!README.md
+!**/README.md
+LICENSE
+CHANGELOG.md
+CONTRIBUTING.md
+
+# ============================================================
+# 15. Miscellaneous
+# ============================================================
+coverage.xml
+.prof
+.profraw
+.DS_Store
+.Trash-*
+lost+found
+
