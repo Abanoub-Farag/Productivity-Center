@@ -12,6 +12,6 @@ import lombok.Setter;
 @Setter
 @Builder
 public class AuthResponseDto {
-    private String jwtToken;
-    private String refreshToken;
+  private String jwtToken;
+  private String refreshToken;
 }

@@ -1,7 +1,5 @@
 package app.virtual_workspace.timer.models;
 
-import java.time.Instant;
-
 import app.virtual_workspace.accounts.models.User;
 import app.virtual_workspace.rooms.models.Room;
 import app.virtual_workspace.timer.models.enums.TimerStatus;
@@ -16,6 +14,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -31,35 +30,33 @@ import lombok.Setter;
 @Table(name = "timer_sessions")
 public class TimerSession {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "user_id", nullable = false)
+  private User user;
 
-    @Column(name = "user_id", nullable = false, insertable = false, updatable = false)
-    private Long userId;
+  @Column(name = "user_id", nullable = false, insertable = false, updatable = false)
+  private Long userId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "room_id", nullable = true)
-    private Room room;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "room_id", nullable = true)
+  private Room room;
 
-    @Column(name = "room_id", nullable = true, insertable = false, updatable = false)
-    private Long roomId;
+  @Column(name = "room_id", nullable = true, insertable = false, updatable = false)
+  private Long roomId;
 
-    @Column(name = "started_at", nullable = false)
-    private Instant startedAt;
+  @Column(name = "started_at", nullable = false)
+  private Instant startedAt;
 
-    @Column(name = "ended_at")
-    private Instant endedAt;
+  @Column(name = "ended_at")
+  private Instant endedAt;
 
-    @Column
-    private Long duration;
+  @Column private Long duration;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    private TimerStatus status;
-
+  @Enumerated(EnumType.STRING)
+  @Column(nullable = false, length = 20)
+  private TimerStatus status;
 }

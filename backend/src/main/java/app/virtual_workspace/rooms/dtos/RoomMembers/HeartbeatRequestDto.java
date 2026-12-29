@@ -11,6 +11,5 @@ import lombok.Setter;
 @Setter
 public class HeartbeatRequestDto {
 
-    private Boolean timerActive;
-
+  private Boolean timerActive;
 }

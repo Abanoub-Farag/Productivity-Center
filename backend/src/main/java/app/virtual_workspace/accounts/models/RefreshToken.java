@@ -1,9 +1,8 @@
 package app.virtual_workspace.accounts.models;
 
 import jakarta.persistence.*;
-import lombok.*;
-
 import java.time.Instant;
+import lombok.*;
 
 @Builder
 @AllArgsConstructor
@@ -13,19 +12,18 @@ import java.time.Instant;
 @Entity
 public class RefreshToken {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(nullable = false)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(nullable = false)
+  private Long id;
 
-    @OneToOne
-    @JoinColumn(name = "user_id")
-    private User user;
+  @OneToOne
+  @JoinColumn(name = "user_id")
+  private User user;
 
-    @Column(nullable = false, unique = true)
-    private String token;
+  @Column(nullable = false, unique = true)
+  private String token;
 
-    @Column(nullable = false)
-    private Instant expiryDate;
-
+  @Column(nullable = false)
+  private Instant expiryDate;
 }

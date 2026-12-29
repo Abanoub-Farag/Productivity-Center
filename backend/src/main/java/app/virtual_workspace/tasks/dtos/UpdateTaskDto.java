@@ -14,9 +14,8 @@ import lombok.Setter;
 @Builder
 public class UpdateTaskDto {
 
-    @Size(min = 1, max = 50, message = "Title must be between 1 to 50 characters")
-    private String title;
+  @Size(min = 1, max = 50, message = "Title must be between 1 to 50 characters")
+  private String title;
 
-    private Boolean isCompleted;
-
+  private Boolean isCompleted;
 }

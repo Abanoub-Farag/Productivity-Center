@@ -14,14 +14,13 @@ import lombok.ToString;
 @ToString
 public class CreateRoomResponseDto {
 
-    private Long id;
+  private Long id;
 
-    private String title;
+  private String title;
 
-    private String description;
+  private String description;
 
-    private Long ownerId;
+  private Long ownerId;
 
-    private Visibility vuVisibility;
-
+  private Visibility vuVisibility;
 }

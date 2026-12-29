@@ -15,10 +15,7 @@ import lombok.Setter;
 @Builder
 public class AuthRequestDto {
 
-    @NotBlank
-    @Email
-    private String email;
+  @NotBlank @Email private String email;
 
-    @NotBlank
-    private String password;
+  @NotBlank private String password;
 }
