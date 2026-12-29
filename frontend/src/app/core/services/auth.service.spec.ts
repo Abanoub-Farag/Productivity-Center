@@ -13,7 +13,8 @@ describe('AuthService', () => {
 
   // A mock JWT token (header.payload.signature)
   // Payload: {"sub":"test@test.com","exp":9999999999}
-  const mockJwt = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0QHRlc3QuY29tIiwiZXhwIjo5OTk5OTk5OTk5fQ.signature';
+  const mockJwt =
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0QHRlc3QuY29tIiwiZXhwIjo5OTk5OTk5OTk5fQ.signature';
   const mockRefreshToken = 'mock-refresh-token';
 
   beforeEach(() => {
@@ -22,8 +23,8 @@ describe('AuthService', () => {
         AuthService,
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: PLATFORM_ID, useValue: 'browser' }
-      ]
+        { provide: PLATFORM_ID, useValue: 'browser' },
+      ],
     });
 
     service = TestBed.inject(AuthService);
@@ -48,8 +49,7 @@ describe('AuthService', () => {
         data: {
           jwtToken: mockJwt,
           refreshToken: mockRefreshToken,
-          user: { id: 1, email: 'test@test.com', firstName: 'Test', lastName: 'User' } as any
-        }
+        },
       };
 
       service.login(loginPayload).subscribe((res) => {
@@ -63,7 +63,7 @@ describe('AuthService', () => {
       // Verify localStorage was updated
       expect(localStorage.getItem('pcenter_jwt_token')).toBe(mockJwt);
       expect(localStorage.getItem('pcenter_refresh_token')).toBe(mockRefreshToken);
-      
+
       // The login method also triggers a call to loadCurrentUser which hits the /me endpoint
       const meReq = httpMock.expectOne(`${baseUrl}/me`);
       expect(meReq.request.method).toBe('GET');
@@ -82,10 +82,10 @@ describe('AuthService', () => {
       const req = httpMock.expectOne(`${baseUrl}/refresh`);
       expect(req.request.method).toBe('POST');
       expect(req.request.body).toEqual({ refreshToken: mockRefreshToken });
-      
+
       req.flush({
         status: 200,
-        data: { token: 'new-jwt-token' }
+        data: { token: 'new-jwt-token' },
       });
 
       expect(localStorage.getItem('pcenter_jwt_token')).toBe('new-jwt-token');
@@ -96,10 +96,12 @@ describe('AuthService', () => {
       localStorage.setItem('pcenter_jwt_token', mockJwt);
 
       service.refreshToken().subscribe({
-        next: () => fail('Should have failed'),
+        next: () => {
+          throw new Error('Expected an error');
+        },
         error: (err) => {
           expect(err.message).toBe('No refresh token available');
-        }
+        },
       });
 
       expect(localStorage.getItem('pcenter_jwt_token')).toBeNull();
@@ -122,7 +124,7 @@ describe('AuthService', () => {
       const req = httpMock.expectOne(`${baseUrl}/logout`);
       expect(req.request.method).toBe('POST');
       expect(req.request.body).toEqual({ refreshToken: mockRefreshToken });
-      
+
       req.flush({ status: 200, message: 'Logged out' });
 
       expect(localStorage.getItem('pcenter_jwt_token')).toBeNull();
@@ -153,32 +155,35 @@ describe('AuthService', () => {
   describe('Error Handling (403 / 500 Responses)', () => {
     it('should format a 500 Server Error response correctly during login', () => {
       const loginPayload: LoginRequest = { email: 'test@test.com', password: 'password123' };
-      
+
       service.login(loginPayload).subscribe({
-        next: () => fail('Should have failed'),
+        next: () => {
+          throw new Error('Expected an error');
+        },
         error: (err: AuthError) => {
           expect(err.status).toBe(500);
-          expect(err.message).toBe('Oops! Something went wrong on our end. Please try again in a few minutes.');
-        }
+          expect(err.message).toBe(
+            'Oops! Something went wrong on our end. Please try again in a few minutes.',
+          );
+        },
       });
 
       const req = httpMock.expectOne(`${baseUrl}/login`);
-      req.flush(
-        { message: 'Internal Server Error' },
-        { status: 500, statusText: 'Server Error' }
-      );
+      req.flush({ message: 'Internal Server Error' }, { status: 500, statusText: 'Server Error' });
     });
 
     it('should parse specific backend validation errors (e.g. 403/400) containing fieldErrors', () => {
       const loginPayload: LoginRequest = { email: 'test@test.com', password: 'password123' };
-      
+
       service.login(loginPayload).subscribe({
-        next: () => fail('Should have failed'),
+        next: () => {
+          throw new Error('Expected an error');
+        },
         error: (err: AuthError) => {
           expect(err.status).toBe(403);
           expect(err.message).toBe('Access Denied');
           expect(err.fieldErrors['email']).toBe('Account is locked');
-        }
+        },
       });
 
       const req = httpMock.expectOne(`${baseUrl}/login`);
@@ -186,12 +191,10 @@ describe('AuthService', () => {
         {
           message: 'Access Denied',
           errors: {
-            errors: [
-              { field: 'email', message: 'Account is locked' }
-            ]
-          }
+            errors: [{ field: 'email', message: 'Account is locked' }],
+          },
         },
-        { status: 403, statusText: 'Forbidden' }
+        { status: 403, statusText: 'Forbidden' },
       );
     });
   });
