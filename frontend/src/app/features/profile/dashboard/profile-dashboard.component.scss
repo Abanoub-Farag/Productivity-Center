@@ -1,9 +1,9 @@
-@use "sass:color";
+@use 'sass:color';
 
 // ─── Host Containment ────────────────────────────────────────────────────────
-:host { display: block; }
-
-
+:host {
+  display: block;
+}
 
 // ─── Layout ───────────────────────────────────────────────────────────────────
 .layout-container {
@@ -15,7 +15,9 @@
   color: var(--clr-text-primary);
 }
 
-.layout-sidebar { flex-shrink: 0; }
+.layout-sidebar {
+  flex-shrink: 0;
+}
 
 .layout-main {
   flex: 1;
@@ -47,7 +49,9 @@
     font-size: 0.875rem;
     margin-bottom: 1rem;
     transition: opacity 0.2s;
-    &:hover { opacity: 0.8; }
+    &:hover {
+      opacity: 0.8;
+    }
   }
 
   .page-title {
@@ -235,7 +239,9 @@
   display: flex;
   gap: 1rem;
 
-  .form-group { flex: 1; }
+  .form-group {
+    flex: 1;
+  }
 
   @media (max-width: 600px) {
     flex-direction: column;
@@ -269,7 +275,9 @@
     color: var(--clr-text-primary);
     font-family: inherit;
     font-size: 0.875rem;
-    transition: border-color 0.2s, background-color 0.2s;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
     width: 100%;
     box-sizing: border-box;
 
@@ -279,7 +287,9 @@
       background-color: rgba(#ffffff, 0.05);
     }
 
-    &::placeholder { color: var(--clr-text-muted); }
+    &::placeholder {
+      color: var(--clr-text-muted);
+    }
 
     &:disabled {
       opacity: 0.5;
@@ -293,7 +303,7 @@
   }
 
   // Date & select inputs – fix browser dark-mode colour override
-  input[type="date"],
+  input[type='date'],
   select {
     color-scheme: dark;
   }
@@ -331,7 +341,9 @@
       pointer-events: none;
     }
 
-    input { padding-left: 2.75rem; }
+    input {
+      padding-left: 2.75rem;
+    }
   }
 }
 
@@ -379,7 +391,9 @@
     background-color: rgba(61, 82, 160, 0.12);
     color: var(--clr-text-primary);
 
-    .radio-icon { color: var(--clr-action); }
+    .radio-icon {
+      color: var(--clr-action);
+    }
   }
 
   &.is-invalid {
@@ -465,7 +479,9 @@
 
 // ─── Keyframes ────────────────────────────────────────────────────────────────
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 768px) {
@@ -478,7 +494,9 @@
   .content-area {
     padding: 16px;
   }
-  .card-header, .card-body, .card-footer {
+  .card-header,
+  .card-body,
+  .card-footer {
     padding-left: 16px;
     padding-right: 16px;
   }

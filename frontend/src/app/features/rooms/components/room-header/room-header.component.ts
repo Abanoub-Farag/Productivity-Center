@@ -1,15 +1,7 @@
 import { Component, ChangeDetectionStrategy, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import {
-  LucideAngularModule,
-  ArrowLeft,
-  Bell,
-  Heart,
-  Pencil,
-  Trash2,
-  Lock,
-} from 'lucide-angular';
+import { LucideAngularModule, ArrowLeft, Bell, Heart, Pencil, Trash2, Lock } from 'lucide-angular';
 import { RoomData } from '../../models/rooms.models';
 
 @Component({
@@ -18,7 +10,7 @@ import { RoomData } from '../../models/rooms.models';
   imports: [CommonModule, RouterLink, LucideAngularModule],
   templateUrl: './room-header.component.html',
   styleUrls: ['./room-header.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RoomHeaderComponent {
   readonly ArrowLeftIcon = ArrowLeft;

@@ -1,6 +1,5 @@
 // ── Design tokens (mirrors rooms-view palette) ──────────────────────────────
 
-
 // ── Backdrop ─────────────────────────────────────────────────────────────────
 .modal-backdrop {
   position: fixed;
@@ -16,8 +15,12 @@
 }
 
 @keyframes backdrop-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 // ── Modal panel ───────────────────────────────────────────────────────────────
@@ -37,8 +40,14 @@
   animation: modal-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 
   @keyframes modal-in {
-    from { opacity: 0; transform: scale(0.92) translateY(12px); }
-    to   { opacity: 1; transform: scale(1) translateY(0); }
+    from {
+      opacity: 0;
+      transform: scale(0.92) translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
   }
 
   // ── Header ─────────────────────────────────────────────────────────────
@@ -72,14 +81,20 @@
     background: transparent;
     color: var(--clr-text-muted);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition:
+      background 0.15s,
+      color 0.15s;
 
     &:hover {
       background: var(--clr-nav-btn);
       color: var(--clr-text-primary);
     }
 
-    lucide-icon { display: flex; width: 18px; height: 18px; }
+    lucide-icon {
+      display: flex;
+      width: 18px;
+      height: 18px;
+    }
   }
 
   // ── Body ───────────────────────────────────────────────────────────────
@@ -121,12 +136,16 @@
     color: var(--clr-text-primary);
     font-size: 0.95rem;
     padding: 12px 16px;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
     outline: none;
     font-family: inherit;
     resize: none;
 
-    &::placeholder { color: var(--clr-text-muted); }
+    &::placeholder {
+      color: var(--clr-text-muted);
+    }
 
     &:focus {
       border-color: var(--clr-action);
@@ -134,7 +153,9 @@
     }
   }
 
-  &__textarea { min-height: 100px; }
+  &__textarea {
+    min-height: 100px;
+  }
 }
 
 // ── Visibility toggle ─────────────────────────────────────────────────────────
@@ -148,7 +169,10 @@
   border-radius: 14px;
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
   width: 100%;
 
   &:hover {
@@ -180,8 +204,12 @@
     border-color: rgba(#f59e0b, 0.4);
     background: rgba(#f59e0b, 0.04);
 
-    .visibility-toggle__icon { color: #f59e0b; }
-    .visibility-toggle__label { color: #f59e0b; }
+    .visibility-toggle__icon {
+      color: #f59e0b;
+    }
+    .visibility-toggle__label {
+      color: #f59e0b;
+    }
   }
 }
 
@@ -196,10 +224,15 @@
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, opacity 0.2s, transform 0.1s;
+  transition:
+    background 0.2s,
+    opacity 0.2s,
+    transform 0.1s;
   font-family: inherit;
 
-  &:active { transform: scale(0.97); }
+  &:active {
+    transform: scale(0.97);
+  }
 
   &:disabled {
     opacity: 0.45;
@@ -207,18 +240,27 @@
     transform: none;
   }
 
-  &__icon { display: flex; width: 16px; height: 16px; }
+  &__icon {
+    display: flex;
+    width: 16px;
+    height: 16px;
+  }
 
   &--primary {
     background: var(--clr-action);
     color: var(--clr-action-text);
-    &:not(:disabled):hover { background: var(--clr-action-hover); }
+    &:not(:disabled):hover {
+      background: var(--clr-action-hover);
+    }
   }
 
   &--ghost {
     background: transparent;
     color: var(--clr-text-muted);
     border: 1px solid var(--clr-input-border);
-    &:hover { background: var(--clr-nav-btn); color: var(--clr-text-primary); }
+    &:hover {
+      background: var(--clr-nav-btn);
+      color: var(--clr-text-primary);
+    }
   }
 }

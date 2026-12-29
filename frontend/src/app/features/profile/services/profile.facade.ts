@@ -68,11 +68,11 @@ export class ProfileFacade {
 
   patchForm(form: FormGroup, data: UserProfileData): void {
     form.patchValue({
-      firstName:   data.firstName   ?? '',
-      lastName:    data.lastName    ?? '',
-      email:       data.email       ?? '',
-      bio:         data.bio         ?? '',
-      gender:      data.gender      ?? '',
+      firstName: data.firstName ?? '',
+      lastName: data.lastName ?? '',
+      email: data.email ?? '',
+      bio: data.bio ?? '',
+      gender: data.gender ?? '',
       dateOfBirth: data.dateOfBirth ?? '',
     });
     this._snapshot.set(form.getRawValue() as FormSnapshot);
@@ -82,9 +82,7 @@ export class ProfileFacade {
     const snap = this._snapshot();
     if (!snap) return false;
     const current = form.getRawValue() as FormSnapshot;
-    return (Object.keys(current) as (keyof FormSnapshot)[]).some(
-      (k) => current[k] !== snap[k],
-    );
+    return (Object.keys(current) as (keyof FormSnapshot)[]).some((k) => current[k] !== snap[k]);
   }
 
   saveProfile(form: FormGroup): void {
@@ -97,10 +95,10 @@ export class ProfileFacade {
 
     const raw = form.getRawValue() as FormSnapshot;
     const payload: UpdateProfileRequest = {
-      firstName:   raw.firstName,
-      lastName:    raw.lastName,
-      bio:         raw.bio ?? '',
-      gender:      (raw.gender as 'MALE' | 'FEMALE') || undefined,
+      firstName: raw.firstName,
+      lastName: raw.lastName,
+      bio: raw.bio ?? '',
+      gender: (raw.gender as 'MALE' | 'FEMALE') || undefined,
       dateOfBirth: raw.dateOfBirth || undefined,
     };
 

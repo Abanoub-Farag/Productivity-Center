@@ -7,7 +7,13 @@ import { switchMap } from 'rxjs/operators';
 import { RoomsDataService } from './rooms-data.service';
 import { FavoriteRoomService } from './favorite-room.service';
 import { AuthService } from '../../../core/services/auth.service';
-import { Room, FavoriteRoomItem, RoomData, CreateRoomDto, UpdateRoomDto } from '../models/rooms.models';
+import {
+  Room,
+  FavoriteRoomItem,
+  RoomData,
+  CreateRoomDto,
+  UpdateRoomDto,
+} from '../models/rooms.models';
 
 type ActiveTab = 'All Rooms' | 'My Teams' | 'Favorites';
 
@@ -36,7 +42,9 @@ export class RoomsFacade {
   readonly userRoomId = this.data.userRoomId;
 
   /** Current authenticated user's numeric ID — used for ownership checks. */
-  readonly currentUserId = computed<number | null>(() => this.authService.currentUser()?.id ?? null);
+  readonly currentUserId = computed<number | null>(
+    () => this.authService.currentUser()?.id ?? null,
+  );
 
   private readonly _activeTab = signal<ActiveTab>('All Rooms');
   /** Read-only view of the active tab for template consumers. */
@@ -56,7 +64,8 @@ export class RoomsFacade {
     this.isLoading.set(true);
     this.error.set(null);
 
-    this.favService.getFavorites(0, 100)
+    this.favService
+      .getFavorites(0, 100)
       .pipe(
         switchMap((res) => {
           const favContent: FavoriteRoomItem[] = res.data?.content ?? [];
@@ -99,11 +108,12 @@ export class RoomsFacade {
   loadRooms(page = 0): void {
     if (page === 0) this.isLoading.set(true);
     else this.isFetchingMore.set(true);
-    
+
     this.error.set(null);
     this.currentPage.set(page);
 
-    this.data.getRooms(page, 20)
+    this.data
+      .getRooms(page, 20)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
@@ -138,19 +148,17 @@ export class RoomsFacade {
   }
 
   loadFavoriteSet(): void {
-    this.favService.getFavorites(0, 100)
+    this.favService
+      .getFavorites(0, 100)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => {
           const favContent: FavoriteRoomItem[] = res.data?.content ?? [];
           const set = new Set(favContent.map((f) => f.roomId.toString()));
           this.favoriteRoomIds.set(set);
-          this.rooms.update((list) =>
-            list.map((r) => ({ ...r, isFavorite: set.has(r.id) })),
-          );
+          this.rooms.update((list) => list.map((r) => ({ ...r, isFavorite: set.has(r.id) })));
         },
-        error: (err: HttpErrorResponse) =>
-          console.error('Error preloading favorites:', err),
+        error: (err: HttpErrorResponse) => console.error('Error preloading favorites:', err),
       });
   }
 
@@ -161,7 +169,8 @@ export class RoomsFacade {
     this.error.set(null);
     this.currentPage.set(page);
 
-    this.favService.getFavorites(page, 20)
+    this.favService
+      .getFavorites(page, 20)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
@@ -180,7 +189,7 @@ export class RoomsFacade {
             isFavorite: true,
             addedAt: f.addedAt,
           }));
-          this.rooms.update(list => page === 0 ? mapped : [...list, ...mapped]);
+          this.rooms.update((list) => (page === 0 ? mapped : [...list, ...mapped]));
           this.isLoading.set(false);
           this.isFetchingMore.set(false);
         },
@@ -198,7 +207,8 @@ export class RoomsFacade {
       this.router.navigate(['/rooms', roomId]);
       return;
     }
-    this.data.joinRoom(numericId)
+    this.data
+      .joinRoom(numericId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => this.router.navigate(['/rooms', roomId]),
@@ -222,8 +232,7 @@ export class RoomsFacade {
 
     request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => this.handleFavoriteSuccess(room.id, targetState),
-      error: (err: HttpErrorResponse) =>
-        this.handleFavoriteError(room.id, isCurrentlyFav, err),
+      error: (err: HttpErrorResponse) => this.handleFavoriteError(room.id, isCurrentlyFav, err),
     });
   }
 
@@ -231,7 +240,8 @@ export class RoomsFacade {
     this.isLoading.set(true);
     this.error.set(null);
 
-    this.data.createRoom(payload)
+    this.data
+      .createRoom(payload)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
@@ -240,14 +250,17 @@ export class RoomsFacade {
         },
         error: (err: HttpErrorResponse) => {
           console.error('Error creating room', err);
-          this.error.set(this.extractErrorMessage(err, 'Failed to create the room. Please try again.'));
+          this.error.set(
+            this.extractErrorMessage(err, 'Failed to create the room. Please try again.'),
+          );
           this.isLoading.set(false);
         },
       });
   }
 
   updateRoom(roomId: string, dto: UpdateRoomDto): void {
-    this.data.updateRoom(roomId, dto)
+    this.data
+      .updateRoom(roomId, dto)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {

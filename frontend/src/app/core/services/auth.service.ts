@@ -3,7 +3,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
-import { ApiResponse, AuthData, LoginRequest, RegisterRequest, UserData } from '../models/auth.models';
+import {
+  ApiResponse,
+  AuthData,
+  LoginRequest,
+  RegisterRequest,
+  UserData,
+} from '../models/auth.models';
 import { environment } from '../../../environments/environment';
 
 export interface AuthError {
@@ -28,14 +34,18 @@ export class AuthService {
   getUserData(userId?: number): Observable<ApiResponse<UserData>> {
     const token = this.getToken();
     let headers = new HttpHeaders({
-      'ngrok-skip-browser-warning': 'true'
+      'ngrok-skip-browser-warning': 'true',
     });
     if (token) {
       headers = headers.set('Authorization', `Bearer ${token}`);
     }
 
     const decoded = this.getUser();
-    const id = userId ?? decoded?.id ?? decoded?.userId ?? (decoded?.sub && !isNaN(Number(decoded.sub)) ? Number(decoded.sub) : null);
+    const id =
+      userId ??
+      decoded?.id ??
+      decoded?.userId ??
+      (decoded?.sub && !isNaN(Number(decoded.sub)) ? Number(decoded.sub) : null);
     const primaryUrl = id ? `${this.baseUrl}/user/${id}/data` : `${this.baseUrl}/me`;
 
     return this.http.get<ApiResponse<UserData>>(primaryUrl, { headers }).pipe(
@@ -44,7 +54,7 @@ export class AuthService {
           return this.http.get<ApiResponse<UserData>>(`${this.baseUrl}/user/${id}`, { headers });
         }
         return throwError(() => err);
-      })
+      }),
     );
   }
 
@@ -65,13 +75,13 @@ export class AuthService {
           }
           this.isLoadingUser.set(false);
         },
-        error: () => this.isLoadingUser.set(false)
+        error: () => this.isLoadingUser.set(false),
       }),
       map((res) => res.data ?? null),
       catchError(() => {
         this.isLoadingUser.set(false);
         return of(null);
-      })
+      }),
     );
   }
 
@@ -82,26 +92,22 @@ export class AuthService {
     this.currentUser.set({
       ...current,
       roomsId: roomId,
-      roomId: roomId
+      roomId: roomId,
     });
   }
 
   register(payload: RegisterRequest): Observable<ApiResponse<AuthData>> {
-    return this.http
-      .post<ApiResponse<AuthData>>(`${this.baseUrl}/register`, payload)
-      .pipe(
-        tap((res) => this.handleAuthResponse(res)),
-        catchError((err) => this.handleError(err)),
-      );
+    return this.http.post<ApiResponse<AuthData>>(`${this.baseUrl}/register`, payload).pipe(
+      tap((res) => this.handleAuthResponse(res)),
+      catchError((err) => this.handleError(err)),
+    );
   }
 
   login(payload: LoginRequest): Observable<ApiResponse<AuthData>> {
-    return this.http
-      .post<ApiResponse<AuthData>>(`${this.baseUrl}/login`, payload)
-      .pipe(
-        tap((res) => this.handleAuthResponse(res)),
-        catchError((err) => this.handleError(err)),
-      );
+    return this.http.post<ApiResponse<AuthData>>(`${this.baseUrl}/login`, payload).pipe(
+      tap((res) => this.handleAuthResponse(res)),
+      catchError((err) => this.handleError(err)),
+    );
   }
 
   persistTokens(jwtToken: string, refreshToken: string): void {
@@ -141,36 +147,46 @@ export class AuthService {
       return throwError(() => new Error('No refresh token available'));
     }
 
-    return this.http.post<ApiResponse<{ token: string }>>(`${this.baseUrl}/refresh`, { refreshToken }).pipe(
-      map(res => {
-        const newJwt = res.data?.token;
-        if (!newJwt) throw new Error('No token returned');
-        
-        if (isPlatformBrowser(this.platformId)) {
-          localStorage.setItem(this.JWT_TOKEN_KEY, newJwt);
-        }
-        return newJwt;
-      }),
-      catchError(err => {
-        this.clearToken();
-        return throwError(() => err);
-      })
-    );
+    return this.http
+      .post<ApiResponse<{ token: string }>>(`${this.baseUrl}/refresh`, { refreshToken })
+      .pipe(
+        map((res) => {
+          const newJwt = res.data?.token;
+          if (!newJwt) throw new Error('No token returned');
+
+          if (isPlatformBrowser(this.platformId)) {
+            localStorage.setItem(this.JWT_TOKEN_KEY, newJwt);
+          }
+          return newJwt;
+        }),
+        catchError((err) => {
+          this.clearToken();
+          return throwError(() => err);
+        }),
+      );
   }
 
   logout(): Observable<ApiResponse<void>> {
     const refreshToken = this.getRefreshToken();
     if (!refreshToken) {
       this.clearToken();
-      return of({ status: 200, message: 'Local logout only', localDateTime: new Date().toISOString() } as ApiResponse<void>);
+      return of({
+        status: 200,
+        message: 'Local logout only',
+        localDateTime: new Date().toISOString(),
+      } as ApiResponse<void>);
     }
 
     return this.http.post<ApiResponse<void>>(`${this.baseUrl}/logout`, { refreshToken }).pipe(
       tap(() => this.clearToken()),
       catchError(() => {
         this.clearToken();
-        return of({ status: 500, message: 'Server logout failed', localDateTime: new Date().toISOString() } as ApiResponse<void>);
-      })
+        return of({
+          status: 500,
+          message: 'Server logout failed',
+          localDateTime: new Date().toISOString(),
+        } as ApiResponse<void>);
+      }),
     );
   }
 
@@ -192,9 +208,15 @@ export class AuthService {
     try {
       const base64Url = token.split('.')[1];
       const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(window.atob(base64).split('').map((c) => {
-        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-      }).join(''));
+      const jsonPayload = decodeURIComponent(
+        window
+          .atob(base64)
+          .split('')
+          .map((c) => {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+          })
+          .join(''),
+      );
       return JSON.parse(jsonPayload);
     } catch {
       return null;
@@ -212,7 +234,8 @@ export class AuthService {
     if (err.status === 0) {
       return throwError((): AuthError => ({
         status: 0,
-        message: "We're having trouble connecting. Please check your internet connection and try again.",
+        message:
+          "We're having trouble connecting. Please check your internet connection and try again.",
         fieldErrors: {},
       }));
     }
@@ -228,14 +251,16 @@ export class AuthService {
     if (err.status === 401) {
       return throwError((): AuthError => ({
         status: 401,
-        message: 'No account was found for this email address. Please verify your details or create a new account.',
+        message:
+          'No account was found for this email address. Please verify your details or create a new account.',
         fieldErrors: {},
       }));
     }
 
     const body = err.error as Partial<ApiResponse<unknown>>;
     const serverMessage = body?.message ?? 'An unexpected error occurred.';
-    const rawErrors = (body?.errors as any)?.errors as { field: string; message: string }[] | undefined;
+    const rawErrors = (body?.errors as any)?.errors as
+      { field: string; message: string }[] | undefined;
 
     const fieldErrors: Record<string, string> = {};
     if (Array.isArray(rawErrors)) {

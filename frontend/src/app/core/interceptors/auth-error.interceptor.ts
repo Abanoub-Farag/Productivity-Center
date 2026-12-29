@@ -30,9 +30,8 @@ export const authErrorInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((err: unknown) => {
-      const isUnauthenticated = err instanceof HttpErrorResponse &&
-        err.status === 401 &&
-        req.headers.has('Authorization');
+      const isUnauthenticated =
+        err instanceof HttpErrorResponse && err.status === 401 && req.headers.has('Authorization');
 
       if (!isUnauthenticated) {
         return throwError(() => unwrapError(err));
@@ -46,43 +45,44 @@ export const authErrorInterceptor: HttpInterceptorFn = (req, next) => {
           switchMap((token) => {
             isRefreshing = false;
             refreshTokenSubject.next(token);
-            
+
             const authReq = req.clone({
-              headers: req.headers.set('Authorization', `Bearer ${token}`)
+              headers: req.headers.set('Authorization', `Bearer ${token}`),
             });
             return next(authReq);
           }),
           catchError((refreshErr) => {
             isRefreshing = false;
             // Emit an empty string to unblock queued requests and let them fail gracefully
-            refreshTokenSubject.next(''); 
-            
+            refreshTokenSubject.next('');
+
             authService.clearToken();
             const currentPath = router.url;
-            const loginUrl = currentPath && currentPath !== '/login'
-              ? `/login?redirect=${encodeURIComponent(currentPath)}`
-              : '/login';
+            const loginUrl =
+              currentPath && currentPath !== '/login'
+                ? `/login?redirect=${encodeURIComponent(currentPath)}`
+                : '/login';
             router.navigateByUrl(loginUrl, { replaceUrl: true });
             return throwError(() => unwrapError(refreshErr));
-          })
+          }),
         );
       } else {
         // Wait for the token to be refreshed
         return refreshTokenSubject.pipe(
-          filter(token => token !== null), // Wait until it's not null (either success or empty string)
+          filter((token) => token !== null), // Wait until it's not null (either success or empty string)
           take(1),
-          switchMap(token => {
+          switchMap((token) => {
             if (!token) {
               // The refresh failed, so we abort this queued request
               return throwError(() => new Error('Authentication session expired.'));
             }
             const authReq = req.clone({
-              headers: req.headers.set('Authorization', `Bearer ${token}`)
+              headers: req.headers.set('Authorization', `Bearer ${token}`),
             });
             return next(authReq);
-          })
+          }),
         );
       }
-    })
+    }),
   );
 };

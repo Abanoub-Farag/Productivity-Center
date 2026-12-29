@@ -1,9 +1,6 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { AnalyticsDataService } from './analytics-data.service';
-import {
-  DashboardResponseDto,
-  DateRangeKey,
-} from '../models/analytics.models';
+import { DashboardResponseDto, DateRangeKey } from '../models/analytics.models';
 
 function toLocalDateString(d: Date): string {
   return d.toISOString().split('T')[0];
@@ -29,11 +26,11 @@ export class AnalyticsFacade {
   // ─── Computed helpers ────────────────────────────────────────────────────────
 
   readonly timerSummary = computed(() => this.dashboard()?.timerAnalytics.summary ?? null);
-  readonly taskSummary  = computed(() => this.dashboard()?.taskAnalytics.summary  ?? null);
-  readonly perRoom      = computed(() => this.dashboard()?.timerAnalytics.perRoomBreakdown ?? []);
-  readonly dailyFocus   = computed(() => this.dashboard()?.timerAnalytics.dailyBreakdown ?? []);
-  readonly oldestTasks  = computed(() => this.dashboard()?.taskAnalytics.oldestPendingTasks ?? []);
-  readonly dailyTasks   = computed(() => this.dashboard()?.taskAnalytics.dailyBreakdown ?? []);
+  readonly taskSummary = computed(() => this.dashboard()?.taskAnalytics.summary ?? null);
+  readonly perRoom = computed(() => this.dashboard()?.timerAnalytics.perRoomBreakdown ?? []);
+  readonly dailyFocus = computed(() => this.dashboard()?.timerAnalytics.dailyBreakdown ?? []);
+  readonly oldestTasks = computed(() => this.dashboard()?.taskAnalytics.oldestPendingTasks ?? []);
+  readonly dailyTasks = computed(() => this.dashboard()?.taskAnalytics.dailyBreakdown ?? []);
 
   /** Total focus across all rooms — used for "where your time goes" percentages. */
   readonly totalRoomSeconds = computed(() =>
@@ -79,8 +76,16 @@ export class AnalyticsFacade {
 
   roomColor(index: number): string {
     const palette = [
-      '#7C3AED', '#10B981', '#F97316', '#3B82F6', '#EC4899',
-      '#EAB308', '#06B6D4', '#8B5CF6', '#14B8A6', '#F43F5E',
+      '#7C3AED',
+      '#10B981',
+      '#F97316',
+      '#3B82F6',
+      '#EC4899',
+      '#EAB308',
+      '#06B6D4',
+      '#8B5CF6',
+      '#14B8A6',
+      '#F43F5E',
     ];
     return palette[index % palette.length];
   }
@@ -92,9 +97,7 @@ export class AnalyticsFacade {
   }
 
   ageLabel(createdAt: string): string {
-    const days = Math.floor(
-      (Date.now() - new Date(createdAt).getTime()) / 86_400_000,
-    );
+    const days = Math.floor((Date.now() - new Date(createdAt).getTime()) / 86_400_000);
     if (days === 0) return 'Today';
     if (days === 1) return '1 day ago';
     return `${days} days ago`;

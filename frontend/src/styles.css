@@ -20,7 +20,12 @@ html {
 }
 
 body {
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family:
+    'Inter',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -41,60 +46,60 @@ body {
   --room-text-primary: var(--clr-text-primary);
   --room-text-muted: var(--clr-text-muted);
   --room-text-dim: var(--clr-text-secondary);
-  --room-green-live: #10B981;
+  --room-green-live: #10b981;
   --room-green-live-bg: rgba(16, 185, 129, 0.12);
   --room-ring-track: rgba(112, 145, 230, 0.15);
 }
 
 /* ── Global Theme Palette ─────────────────────────────────────────────────── */
 :root {
-  --clr-primary-dark: #3D52A0;
-  --clr-primary-accent: #7091E6;
-  --clr-secondary: #8697C4;
-  --clr-tertiary: #ADBBDA;
-  --clr-surface: #EDE8F5;
-  
-  --clr-text-on-accent: #1A2240;
+  --clr-primary-dark: #3d52a0;
+  --clr-primary-accent: #7091e6;
+  --clr-secondary: #8697c4;
+  --clr-tertiary: #adbbda;
+  --clr-surface: #ede8f5;
+
+  --clr-text-on-accent: #1a2240;
   --clr-text-on-dark: #ffffff;
 }
 
 /* ── Light mode tokens (default) ───────────────────────────────────────────── */
 html {
-  --clr-page-bg:       var(--clr-surface);
-  --clr-nav-bg:        #ffffff;
-  --clr-nav-border:    rgba(134, 151, 196, 0.25); /* Softer transparent border */
-  --clr-card-body:     #ffffff;
-  --clr-input-bg:      #ffffff;
-  --clr-input-border:  rgba(134, 151, 196, 0.4); /* Softer input border */
-  
-  --clr-text-primary:  var(--clr-primary-dark);
-  --clr-text-secondary:var(--clr-secondary);
-  --clr-text-muted:    rgba(61, 82, 160, 0.6);
-  
-  --clr-nav-btn:       rgba(61, 82, 160, 0.05);
+  --clr-page-bg: var(--clr-surface);
+  --clr-nav-bg: #ffffff;
+  --clr-nav-border: rgba(134, 151, 196, 0.25); /* Softer transparent border */
+  --clr-card-body: #ffffff;
+  --clr-input-bg: #ffffff;
+  --clr-input-border: rgba(134, 151, 196, 0.4); /* Softer input border */
+
+  --clr-text-primary: var(--clr-primary-dark);
+  --clr-text-secondary: var(--clr-secondary);
+  --clr-text-muted: rgba(61, 82, 160, 0.6);
+
+  --clr-nav-btn: rgba(61, 82, 160, 0.05);
   --clr-nav-btn-hover: rgba(61, 82, 160, 0.1);
-  --clr-nav-btn-border:transparent;
-  
-  --clr-action:        var(--clr-primary-accent);
-  --clr-action-text:   var(--clr-text-on-accent);
-  --clr-action-hover:  #5f80d5;
-  
-  --clr-shadow-card:   0 4px 24px rgba(61, 82, 160, 0.08); /* Softer, modern shadow */
-  
-  --clr-help-fab:      var(--clr-tertiary);
-  --clr-input-autofill:var(--clr-surface);
+  --clr-nav-btn-border: transparent;
+
+  --clr-action: var(--clr-primary-accent);
+  --clr-action-text: var(--clr-text-on-accent);
+  --clr-action-hover: #5f80d5;
+
+  --clr-shadow-card: 0 4px 24px rgba(61, 82, 160, 0.08); /* Softer, modern shadow */
+
+  --clr-help-fab: var(--clr-tertiary);
+  --clr-input-autofill: var(--clr-surface);
 
   /* Shared / static */
-  --clr-blue:          var(--clr-primary-accent);
-  --clr-blue-hover:    var(--clr-action-hover);
-  --clr-accent:        var(--clr-primary-accent);
-  --clr-error:         #ef4444;
-  --clr-error-bg:      rgba(239, 68, 68, 0.08);
+  --clr-blue: var(--clr-primary-accent);
+  --clr-blue-hover: var(--clr-action-hover);
+  --clr-accent: var(--clr-primary-accent);
+  --clr-error: #ef4444;
+  --clr-error-bg: rgba(239, 68, 68, 0.08);
 
-  --radius-card:       18px;
-  --radius-input:      10px;
-  --radius-btn:        10px;
-  --transition-base:   180ms ease;
+  --radius-card: 18px;
+  --radius-input: 10px;
+  --radius-btn: 10px;
+  --transition-base: 180ms ease;
 
   /* Background must be set here so the body colour is correct before Angular
      renders (paired with the anti-flash script in index.html). */
@@ -103,29 +108,29 @@ html {
 
 /* ── Dark mode tokens ─────────────────────────────────────────────────────── */
 html.dark {
-  --clr-page-bg:       #0B0E17;
-  --clr-nav-bg:        #111625;
-  --clr-nav-border:    rgba(134, 151, 196, 0.15);
-  --clr-card-body:     #161D30;
-  --clr-input-bg:      #111625;
-  --clr-input-border:  rgba(134, 151, 196, 0.2);
-  
-  --clr-text-primary:  #F4F6FB;
-  --clr-text-secondary:var(--clr-tertiary);
-  --clr-text-muted:    var(--clr-secondary);
-  
-  --clr-nav-btn:       rgba(112, 145, 230, 0.1);
+  --clr-page-bg: #0b0e17;
+  --clr-nav-bg: #111625;
+  --clr-nav-border: rgba(134, 151, 196, 0.15);
+  --clr-card-body: #161d30;
+  --clr-input-bg: #111625;
+  --clr-input-border: rgba(134, 151, 196, 0.2);
+
+  --clr-text-primary: #f4f6fb;
+  --clr-text-secondary: var(--clr-tertiary);
+  --clr-text-muted: var(--clr-secondary);
+
+  --clr-nav-btn: rgba(112, 145, 230, 0.1);
   --clr-nav-btn-hover: rgba(112, 145, 230, 0.2);
-  --clr-nav-btn-border:transparent;
-  
-  --clr-action:        var(--clr-primary-accent);
-  --clr-action-text:   var(--clr-text-on-accent);
-  --clr-action-hover:  #87A3EF;
-  
-  --clr-shadow-card:   0 24px 60px rgba(0, 0, 0, 0.45);
-  
-  --clr-help-fab:      #161D30;
-  --clr-input-autofill:#111625;
+  --clr-nav-btn-border: transparent;
+
+  --clr-action: var(--clr-primary-accent);
+  --clr-action-text: var(--clr-text-on-accent);
+  --clr-action-hover: #87a3ef;
+
+  --clr-shadow-card: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+  --clr-help-fab: #161d30;
+  --clr-input-autofill: #111625;
 
   background-color: var(--clr-page-bg);
 }
@@ -133,5 +138,7 @@ html.dark {
 body {
   background-color: var(--clr-page-bg);
   color: var(--clr-text-primary);
-  transition: background-color var(--transition-base), color var(--transition-base);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
 }

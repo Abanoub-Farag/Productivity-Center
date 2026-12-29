@@ -4,7 +4,9 @@
 // All colours come from html / html.dark in styles.css — zero flash.
 // ─────────────────────────────────────────────────────────────────────────────
 
-:host { display: block; }
+:host {
+  display: block;
+}
 
 *,
 *::before,
@@ -21,8 +23,15 @@
   flex-direction: column;
   background-color: var(--clr-page-bg);
   color: var(--clr-text-primary);
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  transition: background-color var(--transition-base), color var(--transition-base);
+  font-family:
+    'Inter',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
 }
 
 // ── Navbar ────────────────────────────────────────────────────────────────────
@@ -39,7 +48,9 @@
   border-bottom: 1px solid var(--clr-nav-border);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  transition: background var(--transition-base), border-color var(--transition-base);
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base);
 }
 
 .brand {
@@ -60,8 +71,13 @@
   color: #fff;
   flex-shrink: 0;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-  &:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.55); }
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.55);
+  }
 }
 
 .brand-name {
@@ -88,10 +104,15 @@
   font-size: 0.875rem;
   font-weight: 500;
   border-radius: var(--radius-btn);
-  transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  transition:
+    background var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
   text-decoration: none;
   line-height: 1;
-  &:active { transform: scale(0.97); }
+  &:active {
+    transform: scale(0.97);
+  }
 }
 
 .btn-icon {
@@ -101,7 +122,9 @@
   justify-content: center;
   color: var(--clr-text-secondary);
   background: var(--clr-nav-btn);
-  &:hover { background: var(--clr-nav-btn-hover); }
+  &:hover {
+    background: var(--clr-nav-btn-hover);
+  }
 }
 
 .btn-ghost {
@@ -110,7 +133,9 @@
   color: var(--clr-text-secondary);
   background: var(--clr-nav-btn);
   border: 1px solid var(--clr-nav-btn-border);
-  &:hover { background: var(--clr-nav-btn-hover); }
+  &:hover {
+    background: var(--clr-nav-btn-hover);
+  }
 }
 
 .btn-primary-nav {
@@ -155,8 +180,14 @@
 }
 
 @keyframes slideDown {
-  from { opacity: 0; transform: translateY(-8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 // ── Card ──────────────────────────────────────────────────────────────────────
@@ -171,8 +202,14 @@
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 // ── Card Header ───────────────────────────────────────────────────────────────
@@ -189,7 +226,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.12), transparent 60%);
+    background: radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.12), transparent 60%);
     pointer-events: none;
   }
 }
@@ -250,7 +287,9 @@
   flex-direction: column;
   gap: 6px;
   margin-bottom: 16px;
-  &:last-child { margin-bottom: 0; }
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 // ── Label Row ─────────────────────────────────────────────────────────────────
@@ -266,7 +305,10 @@
   color: var(--clr-accent);
   text-decoration: none;
   transition: color var(--transition-base);
-  &:hover { color: #60a5fa; text-decoration: underline; }
+  &:hover {
+    color: #60a5fa;
+    text-decoration: underline;
+  }
 }
 
 // ── Form Labels ───────────────────────────────────────────────────────────────
@@ -291,7 +333,10 @@
   border-radius: var(--radius-input);
   border: 1px solid var(--clr-input-border);
   background: var(--clr-input-bg);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    background var(--transition-base);
 
   &:focus-within {
     border-color: var(--clr-blue);
@@ -299,7 +344,9 @@
   }
   &.input-error {
     border-color: var(--clr-error);
-    &:focus-within { box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
   }
 }
 
@@ -310,7 +357,9 @@
   pointer-events: none;
   flex-shrink: 0;
   transition: color var(--transition-base);
-  .input-wrapper:focus-within & { color: var(--clr-accent); }
+  .input-wrapper:focus-within & {
+    color: var(--clr-accent);
+  }
 }
 
 .input-action-btn {
@@ -325,7 +374,9 @@
   cursor: pointer;
   color: var(--clr-text-muted);
   border-radius: 6px;
-  transition: color var(--transition-base), background var(--transition-base);
+  transition:
+    color var(--transition-base),
+    background var(--transition-base);
   &:hover {
     color: var(--clr-text-primary);
     background: var(--clr-action-hover);
@@ -345,7 +396,10 @@
   color: var(--clr-text-primary);
   transition: color var(--transition-base);
 
-  &::placeholder { color: var(--clr-text-muted); font-size: 0.875rem; }
+  &::placeholder {
+    color: var(--clr-text-muted);
+    font-size: 0.875rem;
+  }
 
   &:-webkit-autofill,
   &:-webkit-autofill:hover,
@@ -355,8 +409,12 @@
     transition: background-color 5000s ease-in-out 0s;
   }
 
-  &.has-icon   { padding-left: 38px; }
-  &.has-action { padding-right: 44px; }
+  &.has-icon {
+    padding-left: 38px;
+  }
+  &.has-action {
+    padding-right: 44px;
+  }
 }
 
 // ── Error Messages ────────────────────────────────────────────────────────────
@@ -372,7 +430,10 @@
   font-weight: 500;
   color: #f87171;
   padding-left: 2px;
-  &::before { content: '⚠ '; font-size: 0.7rem; }
+  &::before {
+    content: '⚠ ';
+    font-size: 0.7rem;
+  }
 }
 
 // ── Remember Me ───────────────────────────────────────────────────────────────
@@ -407,7 +468,9 @@
   border-radius: 5px;
   border: 1.5px solid var(--clr-input-border);
   background: var(--clr-input-bg);
-  transition: border-color var(--transition-base), background var(--transition-base);
+  transition:
+    border-color var(--transition-base),
+    background var(--transition-base);
 
   &::after {
     content: '';
@@ -425,7 +488,9 @@
 .checkbox-input:checked + .checkbox-custom {
   background: var(--clr-blue);
   border-color: var(--clr-blue);
-  &::after { opacity: 1; }
+  &::after {
+    opacity: 1;
+  }
 }
 
 .checkbox-input:focus-visible + .checkbox-custom {
@@ -452,7 +517,10 @@
   font-weight: 600;
   text-decoration: none;
   transition: color var(--transition-base);
-  &:hover { color: #60a5fa; text-decoration: underline; }
+  &:hover {
+    color: #60a5fa;
+    text-decoration: underline;
+  }
 }
 
 // ── Submit Button ─────────────────────────────────────────────────────────────
@@ -471,16 +539,29 @@
   cursor: pointer;
   white-space: nowrap;
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
-  transition: background var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
+  transition:
+    background var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base),
+    opacity var(--transition-base);
 
   &:hover:not(:disabled) {
     background: var(--clr-blue-hover);
     box-shadow: 0 6px 20px rgba(37, 99, 235, 0.55);
     transform: translateY(-1px);
   }
-  &:active:not(:disabled) { transform: scale(0.98); }
-  &:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
-  &:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+  }
+  &:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+  }
 }
 
 // ── Loading Spinner ───────────────────────────────────────────────────────────
@@ -495,7 +576,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 // ── Floating Help FAB ─────────────────────────────────────────────────────────
@@ -513,7 +596,11 @@
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base), color var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    background var(--transition-base),
+    color var(--transition-base);
   display: grid;
   place-items: center;
   z-index: 200;
@@ -523,16 +610,37 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     color: var(--clr-text-primary);
   }
-  &:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 3px; }
+  &:focus-visible {
+    outline: 2px solid var(--clr-accent);
+    outline-offset: 3px;
+  }
 }
 
 // ── Responsive ────────────────────────────────────────────────────────────────
 @media (max-width: 500px) {
-  .navbar { padding: 0 16px; }
-  .card-header { padding: 22px 20px; }
-  .card-body   { padding: 22px 20px 24px; }
-  .card-title  { font-size: 1.2rem; }
-  .header-badge { width: 44px; height: 44px; }
-  .card-footer { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .btn-submit  { width: 100%; justify-content: center; }
+  .navbar {
+    padding: 0 16px;
+  }
+  .card-header {
+    padding: 22px 20px;
+  }
+  .card-body {
+    padding: 22px 20px 24px;
+  }
+  .card-title {
+    font-size: 1.2rem;
+  }
+  .header-badge {
+    width: 44px;
+    height: 44px;
+  }
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .btn-submit {
+    width: 100%;
+    justify-content: center;
+  }
 }

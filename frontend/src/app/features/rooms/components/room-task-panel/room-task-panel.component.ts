@@ -20,7 +20,7 @@ import { TaskData } from '../../../../features/tasks/models/task.models';
   imports: [CommonModule, FormsModule, LucideAngularModule],
   templateUrl: './room-task-panel.component.html',
   styleUrls: ['./room-task-panel.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RoomTaskPanelComponent {
   readonly PlusIcon = Plus;
@@ -37,7 +37,7 @@ export class RoomTaskPanelComponent {
   tasksError = input<string | null>(null);
   taskUpdateError = input<string | null>(null);
   updatingTaskId = input<number | null>(null);
-  
+
   newTaskText = input<string>('');
   editingTaskId = input<number | null>(null);
   editingTaskTitle = input<string>('');
@@ -45,12 +45,12 @@ export class RoomTaskPanelComponent {
   onAddTask = output<void>();
   onNewTaskInput = output<Event>();
   onNewTaskKeydown = output<KeyboardEvent>();
-  
+
   onFetchTasks = output<void>();
   onToggleTask = output<TaskData>();
   onStartEditTask = output<TaskData>();
   onDeleteTask = output<number>();
-  
+
   onEditTaskInput = output<Event>();
   onSaveTaskTitle = output<TaskData>();
   onCancelEditTask = output<void>();

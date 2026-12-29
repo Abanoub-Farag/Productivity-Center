@@ -5,23 +5,18 @@
         class="btn btn--primary btn--loading"
         disabled
         type="button"
-        aria-label="Loading user room details">
+        aria-label="Loading user room details"
+      >
         <span class="skeleton-spinner"></span>
         <span class="skeleton-text">Loading...</span>
       </button>
     } @else if (userRoomId() !== null) {
-      <button
-        class="btn btn--primary btn--join"
-        type="button"
-        (click)="onActionClick()">
+      <button class="btn btn--primary btn--join" type="button" (click)="onActionClick()">
         <lucide-icon [img]="LogInIcon" class="btn-icon"></lucide-icon>
         Join Your Room
       </button>
     } @else {
-      <button
-        class="btn btn--primary btn--create"
-        type="button"
-        (click)="onActionClick()">
+      <button class="btn btn--primary btn--create" type="button" (click)="onActionClick()">
         <lucide-icon [img]="PlusIcon" class="btn-icon"></lucide-icon>
         Create Room
       </button>

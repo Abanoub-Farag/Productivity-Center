@@ -4,12 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { AuthService } from '../../../core/services/auth.service';
 import { ApiResponse, getUserRoomId } from '../../../core/models/auth.models';
-import {
-  RoomData,
-  PageableResponse,
-  CreateRoomDto,
-  UpdateRoomDto,
-} from '../models/rooms.models';
+import { RoomData, PageableResponse, CreateRoomDto, UpdateRoomDto } from '../models/rooms.models';
 
 /**
  * HTTP service for the /api/v1/rooms resource (CRUD + membership).
@@ -47,9 +42,7 @@ export class RoomsDataService {
   // ── Rooms ──────────────────────────────────────────────────────────────────
 
   getRooms(page = 0, size = 20): Observable<ApiResponse<PageableResponse>> {
-    const params = new HttpParams()
-      .set('page', page.toString())
-      .set('size', size.toString());
+    const params = new HttpParams().set('page', page.toString()).set('size', size.toString());
 
     return this.http.get<ApiResponse<PageableResponse>>(this.baseUrl, { params });
   }

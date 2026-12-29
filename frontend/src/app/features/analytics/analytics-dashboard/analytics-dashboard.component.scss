@@ -7,7 +7,9 @@
   color: var(--clr-text-primary);
 }
 
-.layout-sidebar { flex-shrink: 0; }
+.layout-sidebar {
+  flex-shrink: 0;
+}
 
 .layout-main {
   flex: 1;
@@ -66,9 +68,13 @@
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 
-  &:hover { color: var(--clr-text-primary); }
+  &:hover {
+    color: var(--clr-text-primary);
+  }
 
   &--active {
     background: var(--clr-action);
@@ -86,10 +92,14 @@
   padding: 4rem;
   color: var(--clr-text-muted);
 
-  &--error { color: #ef4444; }
+  &--error {
+    color: #ef4444;
+  }
 }
 
-.state-icon { font-size: 2rem; }
+.state-icon {
+  font-size: 2rem;
+}
 
 .spinner {
   width: 2rem;
@@ -100,7 +110,11 @@
   animation: spin 0.7s linear infinite;
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* ── Stat Cards ────────────────────────────────────────────────────────────── */
 .stat-cards {
@@ -119,7 +133,9 @@
   gap: 0.4rem;
   transition: border-color 0.2s;
 
-  &:hover { border-color: var(--clr-action); }
+  &:hover {
+    border-color: var(--clr-action);
+  }
 }
 
 .stat-card__header {
@@ -302,9 +318,15 @@
   color: var(--clr-text-primary);
 }
 
-.task-metric--green  .task-metric__num { color: #10b981; }
-.task-metric--orange .task-metric__num { color: #f97316; }
-.task-metric--purple .task-metric__num { color: var(--clr-action); }
+.task-metric--green .task-metric__num {
+  color: #10b981;
+}
+.task-metric--orange .task-metric__num {
+  color: #f97316;
+}
+.task-metric--purple .task-metric__num {
+  color: var(--clr-action);
+}
 
 .task-metric__label {
   font-size: 0.7rem;
@@ -314,7 +336,11 @@
 }
 
 /* ── Completion Bar ────────────────────────────────────────────────────────── */
-.completion-bar-wrap { display: flex; flex-direction: column; gap: 0.4rem; }
+.completion-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
 
 .completion-bar-label {
   display: flex;
@@ -392,7 +418,9 @@
   padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--clr-nav-border);
 
-  &:last-child { border-bottom: none; }
+  &:last-child {
+    border-bottom: none;
+  }
 }
 
 .focus-stat__label {
@@ -405,7 +433,9 @@
   font-weight: 600;
   color: var(--clr-text-primary);
 
-  &.accent { color: var(--clr-action); }
+  &.accent {
+    color: var(--clr-action);
+  }
 }
 
 /* ── Room Session List ─────────────────────────────────────────────────────── */
@@ -418,7 +448,11 @@
   margin: 0 0 0.5rem;
 }
 
-.room-session-list { display: flex; flex-direction: column; gap: 0.55rem; }
+.room-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
 
 .room-session-row {
   display: flex;
@@ -448,7 +482,9 @@
 }
 
 /* ── Daily Tasks Table ─────────────────────────────────────────────────────── */
-.card--daily-tasks { padding-bottom: 0.5rem; }
+.card--daily-tasks {
+  padding-bottom: 0.5rem;
+}
 
 .daily-table-wrap {
   overflow-x: auto;
@@ -477,7 +513,9 @@
     border-top: 1px solid var(--clr-nav-border);
   }
 
-  tr:hover td { background: var(--clr-input-bg); }
+  tr:hover td {
+    background: var(--clr-input-bg);
+  }
 }
 
 /* ── Badges ────────────────────────────────────────────────────────────────── */
@@ -490,9 +528,18 @@
   background: var(--clr-input-bg);
   color: var(--clr-text-muted);
 
-  &--blue  { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
-  &--green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-  &--red   { background: rgba(239,  68,  68, 0.15); color: #f87171; }
+  &--blue {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+  }
+  &--green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+  }
+  &--red {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+  }
 }
 
 /* ── Btn ───────────────────────────────────────────────────────────────────── */
@@ -507,5 +554,7 @@
   cursor: pointer;
   transition: opacity 0.15s;
 
-  &:hover { opacity: 0.85; }
+  &:hover {
+    opacity: 0.85;
+  }
 }

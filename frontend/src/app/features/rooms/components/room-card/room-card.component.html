@@ -11,11 +11,7 @@
     </div>
     <div class="room-card__actions">
       @if (isOwner) {
-        <button
-          type="button"
-          class="edit-btn"
-          (click)="editRoom($event)"
-          aria-label="Edit room">
+        <button type="button" class="edit-btn" (click)="editRoom($event)" aria-label="Edit room">
           <lucide-icon [img]="PencilIcon" class="edit-icon"></lucide-icon>
         </button>
       }
@@ -25,7 +21,8 @@
         [class.active]="room().isFavorite"
         [disabled]="room().isPendingFavorite"
         (click)="toggleFavorite($event)"
-        [attr.aria-label]="room().isFavorite ? 'Remove from favorites' : 'Add to favorites'">
+        [attr.aria-label]="room().isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+      >
         <lucide-icon [img]="HeartIcon" class="favorite-icon"></lucide-icon>
       </button>
     </div>
@@ -39,14 +36,12 @@
       }
     </div>
     @if (room().addedAt) {
-      <span class="added-at">Added: {{ room().addedAt | date:'mediumDate' }}</span>
+      <span class="added-at">Added: {{ room().addedAt | date: 'mediumDate' }}</span>
     }
   </div>
 
   <div class="room-card__footer">
-    <button
-      class="btn btn--primary"
-      (click)="handleAction()">
+    <button class="btn btn--primary" (click)="handleAction()">
       Join Room
       <lucide-icon [img]="ArrowRightIcon" class="btn-icon"></lucide-icon>
     </button>

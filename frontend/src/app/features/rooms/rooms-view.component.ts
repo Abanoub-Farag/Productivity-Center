@@ -55,7 +55,9 @@ export class RoomsViewComponent implements OnInit {
     if (this.facade.isLoading() || this.facade.isFetchingMore() || this.facade.isLastPage()) return;
 
     // Check if scrolled near bottom (within 200px)
-    const pos = (document.documentElement.scrollTop || document.body.scrollTop) + document.documentElement.offsetHeight;
+    const pos =
+      (document.documentElement.scrollTop || document.body.scrollTop) +
+      document.documentElement.offsetHeight;
     const max = document.documentElement.scrollHeight;
 
     if (pos >= max - 200) {

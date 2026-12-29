@@ -1,9 +1,4 @@
-import {
-  Component,
-  input,
-  output,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule, ArrowRight, Eye, Heart, Shield, Pencil } from 'lucide-angular';
 import { Room } from '../../models/rooms.models';

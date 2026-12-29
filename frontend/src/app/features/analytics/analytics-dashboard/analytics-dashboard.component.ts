@@ -10,13 +10,7 @@ import { DateRangeKey } from '../models/analytics.models';
 @Component({
   selector: 'app-analytics-dashboard',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    LucideAngularModule,
-    SidebarComponent,
-    TopNavComponent,
-  ],
+  imports: [CommonModule, RouterModule, LucideAngularModule, SidebarComponent, TopNavComponent],
   templateUrl: './analytics-dashboard.component.html',
   styleUrls: ['./analytics-dashboard.component.scss'],
 })

@@ -19,7 +19,8 @@
       [class.active]="isFavorite()"
       [disabled]="isPendingFavorite()"
       (click)="toggleFavorite.emit()"
-      [attr.aria-label]="isFavorite() ? 'Remove from favorites' : 'Add to favorites'">
+      [attr.aria-label]="isFavorite() ? 'Remove from favorites' : 'Add to favorites'"
+    >
       <lucide-icon [img]="HeartIcon" class="btn-icon"></lucide-icon>
     </button>
     @if (isOwner()) {
@@ -27,14 +28,16 @@
         type="button"
         class="icon-btn edit-room-btn"
         (click)="editRoom.emit()"
-        aria-label="Edit Room">
+        aria-label="Edit Room"
+      >
         <lucide-icon [img]="PencilIcon" class="btn-icon"></lucide-icon>
       </button>
       <button
         type="button"
         class="icon-btn delete-room-btn"
         (click)="deleteRoom.emit()"
-        aria-label="Delete Room">
+        aria-label="Delete Room"
+      >
         <lucide-icon [img]="Trash2Icon" class="btn-icon"></lucide-icon>
       </button>
     }

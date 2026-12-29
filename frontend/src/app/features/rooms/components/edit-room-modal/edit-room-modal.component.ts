@@ -1,11 +1,4 @@
-import {
-  Component,
-  input,
-  output,
-  OnInit,
-  signal,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, input, output, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule, X, Save, Globe, Lock } from 'lucide-angular';

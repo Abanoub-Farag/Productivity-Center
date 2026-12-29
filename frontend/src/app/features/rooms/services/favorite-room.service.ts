@@ -3,10 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { ApiResponse } from '../../../core/models/auth.models';
-import {
-  AddFavoriteResponse,
-  FavoritePageResponse,
-} from '../models/favorite-room.models';
+import { AddFavoriteResponse, FavoritePageResponse } from '../models/favorite-room.models';
 
 /**
  * HTTP service for the /api/v1/rooms/favorites resource.
@@ -25,9 +22,7 @@ export class FavoriteRoomService {
    * Returns a paginated list of the current user's favorite rooms.
    */
   getFavorites(page = 0, size = 20, sort?: string): Observable<ApiResponse<FavoritePageResponse>> {
-    let params = new HttpParams()
-      .set('page', page.toString())
-      .set('size', size.toString());
+    let params = new HttpParams().set('page', page.toString()).set('size', size.toString());
     if (sort) params = params.set('sort', sort);
 
     return this.http.get<ApiResponse<FavoritePageResponse>>(this.baseUrl, { params });
@@ -39,10 +34,7 @@ export class FavoriteRoomService {
    * Returns the created favorite item.
    */
   addFavorite(roomId: number): Observable<ApiResponse<AddFavoriteResponse>> {
-    return this.http.post<ApiResponse<AddFavoriteResponse>>(
-      `${this.baseUrl}/${roomId}`,
-      {},
-    );
+    return this.http.post<ApiResponse<AddFavoriteResponse>>(`${this.baseUrl}/${roomId}`, {});
   }
 
   /**

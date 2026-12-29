@@ -6,11 +6,12 @@
   <div class="top-nav__actions">
     <div class="search-container">
       <lucide-icon [img]="SearchIcon" class="search-icon"></lucide-icon>
-      <input 
-        type="text" 
-        class="search-input" 
-        placeholder="Search for rooms or users..." 
-        (input)="onSearch($event)" />
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search for rooms or users..."
+        (input)="onSearch($event)"
+      />
     </div>
 
     <button class="notification-btn">
@@ -21,4 +22,3 @@
     <app-room-action-button></app-room-action-button>
   </div>
 </header>
-

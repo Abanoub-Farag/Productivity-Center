@@ -395,14 +395,17 @@ $success-subtle: rgba(34, 197, 94, 0.12);
 
 // ── Animations ────────────────────────────────────────────────────────────────
 @keyframes glow-pulse {
-
   0%,
   100% {
-    box-shadow: 0 0 0 0 $accent-glow, 0 8px 32px $accent-glow;
+    box-shadow:
+      0 0 0 0 $accent-glow,
+      0 8px 32px $accent-glow;
   }
 
   50% {
-    box-shadow: 0 0 0 10px rgba($accent, 0.12), 0 8px 40px rgba($accent, 0.5);
+    box-shadow:
+      0 0 0 10px rgba($accent, 0.12),
+      0 8px 40px rgba($accent, 0.5);
   }
 }
 
@@ -470,7 +473,7 @@ $success-subtle: rgba(34, 197, 94, 0.12);
       border-color: $accent;
       background-color: rgba(255, 255, 255, 0.1);
     }
-    
+
     &::-webkit-inner-spin-button,
     &::-webkit-outer-spin-button {
       opacity: 1;

@@ -10,7 +10,7 @@ import { getUserRoomId } from '../../../../core/models/auth.models';
   standalone: true,
   imports: [CommonModule, LucideAngularModule],
   templateUrl: './room-action-button.component.html',
-  styleUrls: ['./room-action-button.component.scss']
+  styleUrls: ['./room-action-button.component.scss'],
 })
 export class RoomActionButtonComponent {
   private readonly router = inject(Router);
@@ -23,7 +23,6 @@ export class RoomActionButtonComponent {
   readonly userRoomId = computed<number | null>(() => {
     return getUserRoomId(this.authService.currentUser());
   });
-
 
   // Check if current route is inside a specific room or room creation view
   readonly isAlreadyInRoom = computed<boolean>(() => {
