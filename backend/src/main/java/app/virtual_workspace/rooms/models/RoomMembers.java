@@ -1,10 +1,5 @@
 package app.virtual_workspace.rooms.models;
 
-import java.time.Instant;
-
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-
 import app.virtual_workspace.accounts.models.User;
 import app.virtual_workspace.rooms.models.enums.Status;
 import jakarta.persistence.Column;
@@ -20,11 +15,14 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -32,46 +30,44 @@ import lombok.Setter;
 @Getter
 @Builder
 @Entity
-@Table(name = "room_members", uniqueConstraints = {
-                @UniqueConstraint(columnNames = { "user_id", "room_id" })
-}, indexes = {
-                @Index(name = "idx_room_members_room_id", columnList = "room_id")
-})
+@Table(
+    name = "room_members",
+    uniqueConstraints = {@UniqueConstraint(columnNames = {"user_id", "room_id"})},
+    indexes = {@Index(name = "idx_room_members_room_id", columnList = "room_id")})
 public class RoomMembers {
 
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-        @ManyToOne(fetch = FetchType.LAZY)
-        @JoinColumn(name = "user_id", nullable = false)
-        private User user;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "user_id", nullable = false)
+  private User user;
 
-        @Column(name = "user_id", nullable = false, insertable = false, updatable = false)
-        private Long userId;
+  @Column(name = "user_id", nullable = false, insertable = false, updatable = false)
+  private Long userId;
 
-        @ManyToOne(fetch = FetchType.LAZY)
-        @JoinColumn(name = "room_id", nullable = false)
-        private Room room;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "room_id", nullable = false)
+  private Room room;
 
-        @Column(name = "room_id", nullable = false, insertable = false, updatable = false)
-        private Long roomId;
+  @Column(name = "room_id", nullable = false, insertable = false, updatable = false)
+  private Long roomId;
 
-        @Builder.Default
-        @Enumerated(EnumType.STRING)
-        @Column(nullable = false)
-        private Status status = Status.OFFLINE;
+  @Builder.Default
+  @Enumerated(EnumType.STRING)
+  @Column(nullable = false)
+  private Status status = Status.OFFLINE;
 
-        @Column(name = "created_at", nullable = false, updatable = false)
-        @CreationTimestamp
-        private Instant createdAt;
+  @Column(name = "created_at", nullable = false, updatable = false)
+  @CreationTimestamp
+  private Instant createdAt;
 
-        @Column(name = "last_active_at", nullable = false)
-        @UpdateTimestamp
-        private Instant lastActiveAt;
+  @Column(name = "last_active_at", nullable = false)
+  @UpdateTimestamp
+  private Instant lastActiveAt;
 
-        @Builder.Default
-        @Column(name = "timer_active", nullable = false)
-        private boolean timerActive = false;
-
+  @Builder.Default
+  @Column(name = "timer_active", nullable = false)
+  private boolean timerActive = false;
 }

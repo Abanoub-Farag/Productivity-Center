@@ -7,13 +7,17 @@
       <span class="brand-title">PCenter</span>
     </div>
 
-    <button 
-      type="button" 
-      class="collapse-btn" 
+    <button
+      type="button"
+      class="collapse-btn"
       (click)="toggleCollapse()"
       [title]="isCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
-      [attr.aria-label]="isCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'">
-      <lucide-icon [img]="isCollapsed() ? ChevronRightIcon : ChevronLeftIcon" class="collapse-icon"></lucide-icon>
+      [attr.aria-label]="isCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+    >
+      <lucide-icon
+        [img]="isCollapsed() ? ChevronRightIcon : ChevronLeftIcon"
+        class="collapse-icon"
+      ></lucide-icon>
     </button>
   </div>
 
@@ -30,32 +34,41 @@
 
   <nav class="sidebar__nav">
     @for (item of navItems; track item.label) {
-    <a [routerLink]="item.route ? item.route : null"
-       class="nav-item"
-       [routerLinkActive]="item.route ? 'active' : ''"
-       [routerLinkActiveOptions]="{exact: false}"
-       [class.active]="item.active"
-       [title]="isCollapsed() ? item.label : ''">
-      <div class="active-indicator"></div>
-      <lucide-icon [img]="item.icon" class="nav-icon"></lucide-icon>
-      <span class="nav-label">{{ item.label }}</span>
-    </a>
+      <a
+        [routerLink]="item.route ? item.route : null"
+        class="nav-item"
+        [routerLinkActive]="item.route ? 'active' : ''"
+        [routerLinkActiveOptions]="{ exact: false }"
+        [class.active]="item.active"
+        [title]="isCollapsed() ? item.label : ''"
+      >
+        <div class="active-indicator"></div>
+        <lucide-icon [img]="item.icon" class="nav-icon"></lucide-icon>
+        <span class="nav-label">{{ item.label }}</span>
+      </a>
     }
   </nav>
 
   <div class="sidebar__footer">
-    <a (click)="themeService.toggle()"
-       class="nav-item theme-btn"
-       [title]="isCollapsed() ? 'Toggle Theme' : ''"
-       style="cursor: pointer;">
-      <lucide-icon [img]="themeService.isDarkMode() ? SunIcon : MoonIcon" class="nav-icon"></lucide-icon>
+    <a
+      (click)="themeService.toggle()"
+      class="nav-item theme-btn"
+      [title]="isCollapsed() ? 'Toggle Theme' : ''"
+      style="cursor: pointer"
+    >
+      <lucide-icon
+        [img]="themeService.isDarkMode() ? SunIcon : MoonIcon"
+        class="nav-icon"
+      ></lucide-icon>
       <span class="nav-label">{{ themeService.isDarkMode() ? 'Light Mode' : 'Dark Mode' }}</span>
     </a>
 
-    <a (click)="logout()"
-       class="nav-item logout-btn" 
-       [title]="isCollapsed() ? 'Logout' : ''"
-       style="cursor: pointer;">
+    <a
+      (click)="logout()"
+      class="nav-item logout-btn"
+      [title]="isCollapsed() ? 'Logout' : ''"
+      style="cursor: pointer"
+    >
       <lucide-icon [img]="LogOutIcon" class="nav-icon"></lucide-icon>
       <span class="nav-label">Logout</span>
     </a>

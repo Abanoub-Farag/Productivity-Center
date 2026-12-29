@@ -27,9 +27,7 @@ export class TaskService {
   private readonly baseUrl = `${environment.apiUrl}/api/v1/tasks`;
 
   getTasks(page = 0, size = 50, sort?: string): Observable<ApiResponse<PageableTaskResponse>> {
-    let params = new HttpParams()
-      .set('page', page.toString())
-      .set('size', size.toString());
+    let params = new HttpParams().set('page', page.toString()).set('size', size.toString());
     if (sort) params = params.set('sort', sort);
 
     return this.http

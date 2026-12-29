@@ -12,12 +12,16 @@
       <span class="nf-brand-name">Productivity Center</span>
     </div>
 
-    <button 
-      class="nf-theme-btn" 
-      (click)="themeService.toggle()" 
+    <button
+      class="nf-theme-btn"
+      (click)="themeService.toggle()"
       [attr.aria-label]="themeService.isDarkMode() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-      title="Toggle theme">
-      <lucide-icon [img]="themeService.isDarkMode() ? SunIcon : MoonIcon" class="nf-theme-icon"></lucide-icon>
+      title="Toggle theme"
+    >
+      <lucide-icon
+        [img]="themeService.isDarkMode() ? SunIcon : MoonIcon"
+        class="nf-theme-icon"
+      ></lucide-icon>
     </button>
   </header>
 
@@ -33,7 +37,8 @@
 
       <h1 class="nf-title">Page Not Found</h1>
       <p class="nf-description">
-        Oops! The page or study room you are looking for doesn't exist, has been removed, or the link is invalid.
+        Oops! The page or study room you are looking for doesn't exist, has been removed, or the
+        link is invalid.
       </p>
 
       <div class="nf-actions">

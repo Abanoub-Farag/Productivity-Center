@@ -17,13 +17,12 @@ import lombok.ToString;
 @ToString
 public class CreateRoomRequestDto {
 
-    @NotBlank(message = "This is a required field")
-    @Size(min = 2, max = 50, message = "Title must be between 2 to 50 characters")
-    private String title;
+  @NotBlank(message = "This is a required field")
+  @Size(min = 2, max = 50, message = "Title must be between 2 to 50 characters")
+  private String title;
 
-    private String description;
+  private String description;
 
-    @NotNull(message = "Visibility is required")
-    private Visibility visibility;
-
+  @NotNull(message = "Visibility is required")
+  private Visibility visibility;
 }

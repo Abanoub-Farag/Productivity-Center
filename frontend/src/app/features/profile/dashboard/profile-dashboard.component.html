@@ -26,12 +26,13 @@
 
       <!-- Profile Content -->
       <ng-container *ngIf="!facade.isLoading() && !facade.pageError() && facade.profile() as p">
-
         <!-- Hero Header -->
         <div class="hero-header">
           <div class="avatar-ring">
             <div class="avatar">
-              <span class="avatar-text">{{ p.firstName?.charAt(0) || p.email?.charAt(0) || 'U' | uppercase }}</span>
+              <span class="avatar-text">{{
+                p.firstName?.charAt(0) || p.email?.charAt(0) || 'U' | uppercase
+              }}</span>
             </div>
             <div class="status-indicator"></div>
           </div>
@@ -40,16 +41,19 @@
         </div>
 
         <div class="cards-container">
-
           <!-- ─── User Information Card ──────────────────────────────────────── -->
-          <form [formGroup]="userInfoForm" (ngSubmit)="onSaveUserInfo()" class="profile-card" novalidate>
+          <form
+            [formGroup]="userInfoForm"
+            (ngSubmit)="onSaveUserInfo()"
+            class="profile-card"
+            novalidate
+          >
             <div class="card-header">
               <h3>User Information</h3>
               <p class="subtitle">Update your personal details and public profile.</p>
             </div>
 
             <div class="card-body">
-
               <!-- First Name / Last Name -->
               <div class="form-row">
                 <div class="form-group">
@@ -62,8 +66,12 @@
                     placeholder="Enter first name"
                   />
                   <span class="form-error" *ngIf="isInvalid('firstName')">
-                    <ng-container *ngIf="userInfoForm.get('firstName')?.errors?.['required']">First name is required.</ng-container>
-                    <ng-container *ngIf="getServerError('firstName')">{{ getServerError('firstName') }}</ng-container>
+                    <ng-container *ngIf="userInfoForm.get('firstName')?.errors?.['required']"
+                      >First name is required.</ng-container
+                    >
+                    <ng-container *ngIf="getServerError('firstName')">{{
+                      getServerError('firstName')
+                    }}</ng-container>
                   </span>
                 </div>
 
@@ -77,8 +85,12 @@
                     placeholder="Enter last name"
                   />
                   <span class="form-error" *ngIf="isInvalid('lastName')">
-                    <ng-container *ngIf="userInfoForm.get('lastName')?.errors?.['required']">Last name is required.</ng-container>
-                    <ng-container *ngIf="getServerError('lastName')">{{ getServerError('lastName') }}</ng-container>
+                    <ng-container *ngIf="userInfoForm.get('lastName')?.errors?.['required']"
+                      >Last name is required.</ng-container
+                    >
+                    <ng-container *ngIf="getServerError('lastName')">{{
+                      getServerError('lastName')
+                    }}</ng-container>
                   </span>
                 </div>
               </div>
@@ -124,13 +136,16 @@
                     formControlName="dateOfBirth"
                     [class.is-invalid]="isInvalid('dateOfBirth')"
                   />
-                  <span class="form-error" *ngIf="isInvalid('dateOfBirth') && getServerError('dateOfBirth')">
+                  <span
+                    class="form-error"
+                    *ngIf="isInvalid('dateOfBirth') && getServerError('dateOfBirth')"
+                  >
                     {{ getServerError('dateOfBirth') }}
                   </span>
                 </div>
               </div>
-
-            </div><!-- /card-body -->
+            </div>
+            <!-- /card-body -->
 
             <div class="card-footer">
               <button
@@ -144,10 +159,9 @@
               </button>
             </div>
           </form>
-
-        </div><!-- /cards-container -->
+        </div>
+        <!-- /cards-container -->
       </ng-container>
-
     </main>
   </div>
 </div>

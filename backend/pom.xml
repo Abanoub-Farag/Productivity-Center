@@ -15,6 +15,8 @@
 	<description>Virtual Workspace</description>
 	<properties>
 		<java.version>21</java.version>
+		<spotless.version>2.44.3</spotless.version>
+		<google-java-format.version>1.28.0</google-java-format.version>
 	</properties>
 
 	<dependencies>
@@ -144,6 +146,21 @@
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
+				<version>${spotless.version}</version>
+				<configuration>
+					<java>
+						<googleJavaFormat>
+							<version>${google-java-format.version}</version>
+						</googleJavaFormat>
+						<removeUnusedImports/>
+						<trimTrailingWhitespace/>
+						<endWithNewline/>
+					</java>
+				</configuration>
+			</plugin>
 
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>

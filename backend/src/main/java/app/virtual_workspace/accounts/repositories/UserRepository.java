@@ -1,19 +1,18 @@
 package app.virtual_workspace.accounts.repositories;
 
+import app.virtual_workspace.accounts.dtos.data.UserDataDto;
+import app.virtual_workspace.accounts.models.User;
+import io.lettuce.core.dynamic.annotation.Param;
 import java.util.Optional;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import app.virtual_workspace.accounts.dtos.data.UserDataDto;
-import app.virtual_workspace.accounts.models.User;
-import io.lettuce.core.dynamic.annotation.Param;
-
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    @Query("""
+  @Query(
+      """
                 SELECT new app.virtual_workspace.accounts.dtos.data.UserDataDto(u.id,
                         u.email,
                         u.firstName,
@@ -30,15 +29,15 @@ public interface UserRepository extends JpaRepository<User, Long> {
                 LEFT JOIN Room r ON r.user = u
                 WHERE u.id = :userId
             """)
-    Optional<UserDataDto> findUserByIdWithProfileAndRoom(@Param("userId") Long userId);
+  Optional<UserDataDto> findUserByIdWithProfileAndRoom(@Param("userId") Long userId);
 
-    Optional<User> findUserByEmail(String email);
+  Optional<User> findUserByEmail(String email);
 
-    Optional<User> findUserById(Long id);
+  Optional<User> findUserById(Long id);
 
-    User getUserByEmail(String email);
+  User getUserByEmail(String email);
 
-    User getUserById(Long id);
+  User getUserById(Long id);
 
-    boolean existsByEmail(String email);
+  boolean existsByEmail(String email);
 }

@@ -13,11 +13,10 @@ import lombok.Setter;
 @Setter
 public class UpdateRoomRequestDto {
 
-    @Size(min = 2, max = 50, message = "Title must be between 2 to 50 characters")
-    private String title;
+  @Size(min = 2, max = 50, message = "Title must be between 2 to 50 characters")
+  private String title;
 
-    private String description;
+  private String description;
 
-    private Visibility visibility;
-
+  private Visibility visibility;
 }

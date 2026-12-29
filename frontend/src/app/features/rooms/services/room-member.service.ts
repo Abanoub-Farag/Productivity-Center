@@ -17,17 +17,15 @@ export class RoomMemberService {
   getRoomMembers(roomId: number | string): Observable<RoomMember[]> {
     const url = `${environment.apiUrl}/api/v1/rooms/${roomId}/members`;
 
-    return this.http
-      .get<ApiResponse<RoomMember[]>>(url)
-      .pipe(
-        map((response) => response.data ?? []),
-        catchError((error) => {
-          const message =
-            error?.error?.message ||
-            error?.message ||
-            'Failed to load room members. Please try again.';
-          return throwError(() => new Error(message));
-        }),
-      );
+    return this.http.get<ApiResponse<RoomMember[]>>(url).pipe(
+      map((response) => response.data ?? []),
+      catchError((error) => {
+        const message =
+          error?.error?.message ||
+          error?.message ||
+          'Failed to load room members. Please try again.';
+        return throwError(() => new Error(message));
+      }),
+    );
   }
 }

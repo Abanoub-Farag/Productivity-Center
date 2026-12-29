@@ -1,17 +1,18 @@
-import {
-  Component,
-  Input,
-  Output,
-  EventEmitter,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Clock, Play, Square, AlertTriangle, Check, Timer } from 'lucide-angular';
+import {
+  LucideAngularModule,
+  Clock,
+  Play,
+  Square,
+  AlertTriangle,
+  Check,
+  Timer,
+} from 'lucide-angular';
 import { TimerMode, TimerLifecycle, STOPWATCH_RING_CAP } from '../../models/timer.models';
 
 const RING_RADIUS = 90;
 const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ≈ 565.49
-
 
 @Component({
   selector: 'app-room-timer',
@@ -20,7 +21,6 @@ const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ≈ 565.49
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="timer-panel" aria-label="Focus Timer">
-
       <!-- ── Mode toggle ──────────────────────────────────────────────────── -->
       <div class="mode-toggle" role="group" aria-label="Timer mode">
         <button
@@ -48,11 +48,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ≈ 565.49
       </div>
 
       <!-- ── SVG ring + display ───────────────────────────────────────────── -->
-      <div
-        class="ring-wrapper"
-        aria-live="polite"
-        [attr.aria-label]="ariaLabel"
-      >
+      <div class="ring-wrapper" aria-live="polite" [attr.aria-label]="ariaLabel">
         <!-- Loading overlay -->
         @if (isLoading) {
           <div class="ring-loading" aria-label="Loading timer state">
@@ -78,7 +74,9 @@ const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ≈ 565.49
           <circle
             class="ring-progress"
             [class.ring-progress--completing]="timerStatus === 'completing'"
-            cx="100" cy="100" r="90"
+            cx="100"
+            cy="100"
+            r="90"
             fill="none"
             stroke="url(#ring-gradient)"
             stroke-width="6"
@@ -110,9 +108,15 @@ const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ≈ 565.49
             @default {
               <span class="timer-display">{{ minutesDisplay }}:{{ secondsDisplay }}</span>
               <span class="timer-label">
-                {{ timerStatus === 'running'
-                    ? (mode === 'pomodoro' ? 'REMAINING' : 'ELAPSED')
-                    : (mode === 'pomodoro' ? (pomodoroDuration / 60) + ' MIN' : 'STOPWATCH') }}
+                {{
+                  timerStatus === 'running'
+                    ? mode === 'pomodoro'
+                      ? 'REMAINING'
+                      : 'ELAPSED'
+                    : mode === 'pomodoro'
+                      ? pomodoroDuration / 60 + ' MIN'
+                      : 'STOPWATCH'
+                }}
               </span>
             }
           }
@@ -140,11 +144,9 @@ const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ≈ 565.49
         <div class="timer-error" role="alert">
           <lucide-icon [img]="AlertIcon" class="error-icon" aria-hidden="true"></lucide-icon>
           <span>{{ timerError }}</span>
-          <button
-            class="error-dismiss"
-            aria-label="Dismiss error"
-            (click)="dismissError.emit()"
-          >✕</button>
+          <button class="error-dismiss" aria-label="Dismiss error" (click)="dismissError.emit()">
+            ✕
+          </button>
         </div>
       }
 
@@ -197,48 +199,43 @@ const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ≈ 565.49
           </button>
         } @else {
           <!-- Completing: disabled spinner placeholder -->
-          <button
-            class="ctrl-btn ctrl-btn--primary"
-            aria-label="Saving session..."
-            disabled
-          >
+          <button class="ctrl-btn ctrl-btn--primary" aria-label="Saving session..." disabled>
             <div class="btn-spinner"></div>
           </button>
         }
       </div>
-
     </section>
   `,
   styleUrls: ['./room-timer.component.scss'],
 })
 export class RoomTimerComponent {
   // ── Icons ──────────────────────────────────────────────────────────────────
-  readonly ClockIcon     = Clock;
-  readonly TimerIcon     = Timer;
-  readonly PlayIcon      = Play;
-  readonly SquareIcon    = Square;
-  readonly AlertIcon     = AlertTriangle;
-  readonly CheckIcon     = Check;
+  readonly ClockIcon = Clock;
+  readonly TimerIcon = Timer;
+  readonly PlayIcon = Play;
+  readonly SquareIcon = Square;
+  readonly AlertIcon = AlertTriangle;
+  readonly CheckIcon = Check;
 
   readonly circumference = CIRCUMFERENCE;
 
   // ── Inputs ─────────────────────────────────────────────────────────────────
-  @Input() mode: TimerMode                = 'pomodoro';
-  @Input() timerStatus: TimerLifecycle    = 'idle';
-  @Input() displaySeconds: number         = 25 * 60;
-  @Input() pomodoroDuration: number       = 25 * 60;
-  @Input() ringFraction: number           = 1;  // 0–1
-  @Input() isLoading: boolean             = false;
-  @Input() timerError: string | null      = null;
+  @Input() mode: TimerMode = 'pomodoro';
+  @Input() timerStatus: TimerLifecycle = 'idle';
+  @Input() displaySeconds: number = 25 * 60;
+  @Input() pomodoroDuration: number = 25 * 60;
+  @Input() ringFraction: number = 1; // 0–1
+  @Input() isLoading: boolean = false;
+  @Input() timerError: string | null = null;
   @Input() lastSessionDuration: number | null = null;
-  @Input() isStopConfirmOpen: boolean     = false;
+  @Input() isStopConfirmOpen: boolean = false;
 
   // ── Outputs ────────────────────────────────────────────────────────────────
-  @Output() startTimer   = new EventEmitter<void>();
-  @Output() requestStop  = new EventEmitter<void>();
-  @Output() confirmStop  = new EventEmitter<void>();
-  @Output() cancelStop   = new EventEmitter<void>();
-  @Output() modeChange   = new EventEmitter<TimerMode>();
+  @Output() startTimer = new EventEmitter<void>();
+  @Output() requestStop = new EventEmitter<void>();
+  @Output() confirmStop = new EventEmitter<void>();
+  @Output() cancelStop = new EventEmitter<void>();
+  @Output() modeChange = new EventEmitter<TimerMode>();
   @Output() dismissError = new EventEmitter<void>();
   @Output() pomodoroDurationChange = new EventEmitter<number>();
 
@@ -257,7 +254,9 @@ export class RoomTimerComponent {
   }
 
   get minutesDisplay(): string {
-    return Math.floor(this.displaySeconds / 60).toString().padStart(2, '0');
+    return Math.floor(this.displaySeconds / 60)
+      .toString()
+      .padStart(2, '0');
   }
 
   get secondsDisplay(): string {
@@ -273,9 +272,7 @@ export class RoomTimerComponent {
     if (this.timerStatus === 'done') return 'Session complete';
     const m = this.minutesDisplay;
     const s = this.secondsDisplay;
-    return this.mode === 'pomodoro'
-      ? `${m}:${s} remaining`
-      : `${m}:${s} elapsed`;
+    return this.mode === 'pomodoro' ? `${m}:${s} remaining` : `${m}:${s} elapsed`;
   }
 
   /** Format seconds → "Xh Ym Zs" or "Xm Zs" or "Zs". */

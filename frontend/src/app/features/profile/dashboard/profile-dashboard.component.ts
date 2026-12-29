@@ -28,11 +28,11 @@ export class ProfileDashboardComponent implements OnInit {
   private readonly toastService = inject(ToastService);
 
   readonly userInfoForm = this.fb.group({
-    firstName:   ['', Validators.required],
-    lastName:    ['', Validators.required],
-    email:       [{ value: '', disabled: true }],
-    bio:         [''],
-    gender:      [''],
+    firstName: ['', Validators.required],
+    lastName: ['', Validators.required],
+    email: [{ value: '', disabled: true }],
+    bio: [''],
+    gender: [''],
     dateOfBirth: [''],
   });
 
@@ -66,7 +66,9 @@ export class ProfileDashboardComponent implements OnInit {
     const data = this.facade.profile();
     if (!data?.createdAt) return 'Unknown';
     return new Date(data.createdAt).toLocaleDateString('en-US', {
-      year: 'numeric', month: 'long', day: 'numeric',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
     });
   }
 

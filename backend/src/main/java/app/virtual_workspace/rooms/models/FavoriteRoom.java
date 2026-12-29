@@ -1,9 +1,5 @@
 package app.virtual_workspace.rooms.models;
 
-import java.time.Instant;
-
-import org.hibernate.annotations.CreationTimestamp;
-
 import app.virtual_workspace.accounts.models.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,49 +12,51 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
-@Table(name = "favorite_rooms", uniqueConstraints = @UniqueConstraint(columnNames = { "user_id",
-                "room_id" }), indexes = {
-                                @Index(name = "idx_fav_room_id", columnList = "room_id")
-                })
+@Table(
+    name = "favorite_rooms",
+    uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "room_id"}),
+    indexes = {@Index(name = "idx_fav_room_id", columnList = "room_id")})
 public class FavoriteRoom {
 
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-        @ManyToOne(fetch = FetchType.LAZY)
-        @JoinColumn(name = "user_id", nullable = false)
-        private User user;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "user_id", nullable = false)
+  private User user;
 
-        @Column(name = "user_id", nullable = false, insertable = false, updatable = false)
-        private Long userId;
+  @Column(name = "user_id", nullable = false, insertable = false, updatable = false)
+  private Long userId;
 
-        @ManyToOne(fetch = FetchType.LAZY)
-        @JoinColumn(name = "room_id", nullable = false)
-        private Room room;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "room_id", nullable = false)
+  private Room room;
 
-        @Column(name = "room_id", nullable = false, insertable = false, updatable = false)
-        private Long roomId;
+  @Column(name = "room_id", nullable = false, insertable = false, updatable = false)
+  private Long roomId;
 
-        @CreationTimestamp
-        @Column(name = "added_at", nullable = false)
-        private Instant addedAt;
+  @CreationTimestamp
+  @Column(name = "added_at", nullable = false)
+  private Instant addedAt;
 
-        public Long getUserId() {
-                return this.userId != null ? this.userId : (this.user != null ? this.user.getId() : null);
-        }
+  public Long getUserId() {
+    return this.userId != null ? this.userId : (this.user != null ? this.user.getId() : null);
+  }
 
-        public Long getRoomId() {
-                return this.roomId != null ? this.roomId : (this.room != null ? this.room.getId() : null);
-        }
+  public Long getRoomId() {
+    return this.roomId != null ? this.roomId : (this.room != null ? this.room.getId() : null);
+  }
 }

@@ -84,7 +84,8 @@ export class AuthFacade {
 
         if (err.status === 409) {
           const conflictMsg =
-            err.message || 'An account with this email already exists. Please log in or use a different address.';
+            err.message ||
+            'An account with this email already exists. Please log in or use a different address.';
           form.get('email')?.setErrors({ serverError: conflictMsg });
           this.serverError.set(conflictMsg);
           this.toast.error(conflictMsg);

@@ -15,7 +15,8 @@
             <button
               class="tab-btn"
               [class.active]="facade.activeTab() === tab"
-              (click)="setActiveTab(tab)">
+              (click)="setActiveTab(tab)"
+            >
               {{ tab }}
             </button>
           }
@@ -33,7 +34,10 @@
       } @else if (filteredRooms().length === 0) {
         <div class="empty-state">
           @if (facade.activeTab() === 'Favorites') {
-            <p>No favorite rooms added yet. Click the heart icon on any room to add it to your favorites!</p>
+            <p>
+              No favorite rooms added yet. Click the heart icon on any room to add it to your
+              favorites!
+            </p>
           } @else {
             <p>No rooms match your search criteria.</p>
           }
@@ -46,7 +50,8 @@
               [currentUserId]="facade.currentUserId()"
               (onAction)="onRoomAction($event)"
               (onToggleFavorite)="onToggleFavorite($event)"
-              (onEdit)="onEditRoom($event)">
+              (onEdit)="onEditRoom($event)"
+            >
             </app-room-card>
           }
         </div>
@@ -65,6 +70,7 @@
   <app-edit-room-modal
     [room]="editingRoom()!"
     (onSave)="onSaveRoom($event)"
-    (onClose)="onCloseModal()">
+    (onClose)="onCloseModal()"
+  >
   </app-edit-room-modal>
 }

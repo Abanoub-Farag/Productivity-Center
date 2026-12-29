@@ -12,9 +12,7 @@ export class AnalyticsDataService {
   private readonly baseUrl = `${environment.apiUrl}/api/v1/dashboard`;
 
   getDashboard(startDate: string, endDate: string): Observable<DashboardResponseDto> {
-    const params = new HttpParams()
-      .set('startDate', startDate)
-      .set('endDate', endDate);
+    const params = new HttpParams().set('startDate', startDate).set('endDate', endDate);
 
     return this.http
       .get<ApiResponse<DashboardResponseDto>>(this.baseUrl, { params })

@@ -29,7 +29,9 @@ export class TimerFacade {
   // ── Timer state ────────────────────────────────────────────────────────────
 
   readonly timerMode = signal<TimerMode>(
-    this.isBrowser ? (localStorage.getItem('preferred_timer_mode') as TimerMode | null) ?? 'pomodoro' : 'pomodoro',
+    this.isBrowser
+      ? ((localStorage.getItem('preferred_timer_mode') as TimerMode | null) ?? 'pomodoro')
+      : 'pomodoro',
   );
   readonly timerStatus = signal<TimerLifecycle>('idle');
   readonly timerSessionId = signal<number | null>(null);
@@ -102,7 +104,8 @@ export class TimerFacade {
     this.timerError.set(null);
     this.lastSessionDuration.set(null);
 
-    this.timerDataService.startTimer(roomId)
+    this.timerDataService
+      .startTimer(roomId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => {
@@ -118,8 +121,9 @@ export class TimerFacade {
         },
         error: (err: HttpErrorResponse) => {
           this.isTimerLoading.set(false);
-          const msg = (err.error?.message as string | undefined)
-            ?? 'Failed to start timer. Please try again.';
+          const msg =
+            (err.error?.message as string | undefined) ??
+            'Failed to start timer. Please try again.';
           this.timerError.set(msg);
         },
       });
@@ -127,8 +131,12 @@ export class TimerFacade {
 
   // ── Stop: manual (shows confirmation dialog) ───────────────────────────────
 
-  requestStopTimer(): void  { this.isStopConfirmOpen.set(true); }
-  cancelStopTimer(): void   { this.isStopConfirmOpen.set(false); }
+  requestStopTimer(): void {
+    this.isStopConfirmOpen.set(true);
+  }
+  cancelStopTimer(): void {
+    this.isStopConfirmOpen.set(false);
+  }
 
   confirmStopTimer(): void {
     this.isStopConfirmOpen.set(false);
@@ -163,7 +171,8 @@ export class TimerFacade {
     this.timerStatus.set('completing');
     this.stopLocalTick();
 
-    this.timerDataService.completeTimer(sessionId)
+    this.timerDataService
+      .completeTimer(sessionId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => {
@@ -189,8 +198,9 @@ export class TimerFacade {
           // Roll back to running so the user can retry
           this.timerStatus.set('running');
           this.startLocalTick();
-          const msg = (err.error?.message as string | undefined)
-            ?? 'Failed to complete timer. Please try again.';
+          const msg =
+            (err.error?.message as string | undefined) ??
+            'Failed to complete timer. Please try again.';
           this.timerError.set(msg);
         },
       });
@@ -204,15 +214,14 @@ export class TimerFacade {
 
     this.isTimerLoading.set(true);
 
-    this.timerDataService.getSession(sessionId)
+    this.timerDataService
+      .getSession(sessionId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => {
           const session = res.data;
           if (session?.status === 'RUNNING') {
-            const elapsed = Math.floor(
-              (Date.now() - new Date(session.startedAt).getTime()) / 1000,
-            );
+            const elapsed = Math.floor((Date.now() - new Date(session.startedAt).getTime()) / 1000);
             this.timerSessionId.set(session.id);
             this.timerStartedAt.set(session.startedAt);
             this.timerElapsed.set(elapsed);
@@ -295,5 +304,7 @@ export class TimerFacade {
 
   // ── Dismiss timer error ────────────────────────────────────────────────────
 
-  dismissTimerError(): void { this.timerError.set(null); }
+  dismissTimerError(): void {
+    this.timerError.set(null);
+  }
 }

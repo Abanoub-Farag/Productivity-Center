@@ -7,27 +7,21 @@ export const routes: Routes = [
     path: 'register',
     canActivate: [guestGuard],
     loadComponent: () =>
-      import('./features/auth/register/register.component').then(
-        (m) => m.RegisterComponent,
-      ),
+      import('./features/auth/register/register.component').then((m) => m.RegisterComponent),
     title: 'Sign Up – Pcenter',
   },
   {
     path: 'login',
     canActivate: [guestGuard],
     loadComponent: () =>
-      import('./features/auth/login/login.component').then(
-        (m) => m.LoginComponent,
-      ),
+      import('./features/auth/login/login.component').then((m) => m.LoginComponent),
     title: 'Log In – Pcenter',
   },
   {
     path: 'rooms',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/rooms/rooms-view.component').then(
-        (m) => m.RoomsViewComponent,
-      ),
+      import('./features/rooms/rooms-view.component').then((m) => m.RoomsViewComponent),
     title: 'Rooms – Pcenter',
   },
   {
@@ -69,9 +63,7 @@ export const routes: Routes = [
   {
     path: '404',
     loadComponent: () =>
-      import('./features/not-found/not-found.component').then(
-        (m) => m.NotFoundComponent,
-      ),
+      import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent),
     title: '404 - Page Not Found – Pcenter',
   },
   {
@@ -83,7 +75,5 @@ export const routes: Routes = [
     // Catch-all route to redirect any non-existent route to 404 page
     path: '**',
     redirectTo: '/404',
-  }
+  },
 ];
-
-

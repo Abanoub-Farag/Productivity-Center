@@ -2,8 +2,6 @@
   display: block;
 }
 
-
-
 .layout-container {
   display: flex;
   min-height: 100vh;
@@ -130,7 +128,7 @@
     }
   }
 
-    .page-info {
+  .page-info {
     color: var(--clr-text-muted);
     font-size: 0.875rem;
   }
@@ -140,11 +138,11 @@
   .layout-container {
     flex-direction: column;
   }
-  
+
   .layout-main {
     padding-bottom: 64px; /* Space for bottom nav */
   }
-  
+
   .content-area {
     padding: 20px 16px;
     gap: 20px;

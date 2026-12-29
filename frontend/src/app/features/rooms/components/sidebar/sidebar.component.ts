@@ -1,23 +1,28 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { 
-  LucideAngularModule, 
-  MonitorPlay, 
-  Trophy, 
-  Users, 
-  Settings, 
+import {
+  LucideAngularModule,
+  MonitorPlay,
+  Trophy,
+  Users,
+  Settings,
   User as UserIcon,
   ChevronLeft,
   ChevronRight,
   LogOut,
   Sun,
   Moon,
-  BarChart2
+  BarChart2,
 } from 'lucide-angular';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ThemeService } from '../../../../core/services/theme.service';
 import { RouterModule, Router } from '@angular/router';
-import { formatUserName, extractInitials, loadSidebarCollapseState, saveSidebarCollapseState } from './sidebar.utils';
+import {
+  formatUserName,
+  extractInitials,
+  loadSidebarCollapseState,
+  saveSidebarCollapseState,
+} from './sidebar.utils';
 
 interface NavItem {
   label: string;
@@ -31,7 +36,7 @@ interface NavItem {
   standalone: true,
   imports: [CommonModule, LucideAngularModule, RouterModule],
   templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.scss']
+  styleUrls: ['./sidebar.component.scss'],
 })
 export class SidebarComponent {
   private readonly authService = inject(AuthService);
@@ -60,7 +65,7 @@ export class SidebarComponent {
   ];
 
   toggleCollapse(): void {
-    this.isCollapsed.update(v => !v);
+    this.isCollapsed.update((v) => !v);
     saveSidebarCollapseState(this.isCollapsed());
   }
 

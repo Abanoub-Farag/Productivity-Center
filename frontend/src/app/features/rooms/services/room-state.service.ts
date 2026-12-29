@@ -9,9 +9,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { RoomData, UpdateRoomDto } from '../models/rooms.models';
 
 /** Discriminated-union type for heartbeat stream results. */
-type HeartbeatResult =
-  | { isError: false }
-  | { isError: true; error: HttpErrorResponse };
+type HeartbeatResult = { isError: false } | { isError: true; error: HttpErrorResponse };
 
 /**
  * Scoped per room-detail route; provided in RoomDetailComponent's providers array.
@@ -68,14 +66,14 @@ export class RoomDetailFacade {
   // ── Room actions ───────────────────────────────────────────────────────────
 
   checkIfFavorite(roomId: number): void {
-    this.favService.isFavorite(roomId)
+    this.favService
+      .isFavorite(roomId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => {
           this.isFavorite.set(Boolean(res.data));
         },
-        error: (err: HttpErrorResponse) =>
-          console.error('Failed checking favorite state:', err),
+        error: (err: HttpErrorResponse) => console.error('Failed checking favorite state:', err),
       });
   }
 
@@ -99,24 +97,26 @@ export class RoomDetailFacade {
       error: (err: HttpErrorResponse) => {
         this.isFavorite.set(isCurrentlyFav);
         this.isPendingFavorite.set(false);
-        const msg = (err.error?.message as string | undefined) ?? 'Failed to update favorite status.';
+        const msg =
+          (err.error?.message as string | undefined) ?? 'Failed to update favorite status.';
         alert(msg);
       },
     });
   }
 
   joinRoom(id: number): void {
-    this.roomsData.joinRoom(id)
+    this.roomsData
+      .joinRoom(id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => console.log(`Successfully joined room ${id}`),
-        error: (err: HttpErrorResponse) =>
-          console.error(`Error joining room ${id}:`, err),
+        error: (err: HttpErrorResponse) => console.error(`Error joining room ${id}:`, err),
       });
   }
 
   fetchRoom(id: number): void {
-    this.roomsData.getRoomById(id)
+    this.roomsData
+      .getRoomById(id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
@@ -140,7 +140,8 @@ export class RoomDetailFacade {
   }
 
   updateRoom(roomId: number, dto: UpdateRoomDto): void {
-    this.roomsData.updateRoom(roomId, dto)
+    this.roomsData
+      .updateRoom(roomId, dto)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => {
@@ -153,7 +154,8 @@ export class RoomDetailFacade {
           const msg =
             err.status === 403
               ? 'You do not have permission to perform this action'
-              : ((err.error?.message as string | undefined) ?? 'Failed to update room. Please try again.');
+              : ((err.error?.message as string | undefined) ??
+                'Failed to update room. Please try again.');
           alert(msg);
         },
       });
@@ -176,7 +178,8 @@ export class RoomDetailFacade {
     this.isDeletingRoom.set(true);
     this.roomDeleteError.set(null);
 
-    this.roomsData.deleteRoom(currentRoom.id)
+    this.roomsData
+      .deleteRoom(currentRoom.id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
@@ -189,7 +192,8 @@ export class RoomDetailFacade {
           const msg =
             err.status === 403
               ? 'You do not have permission to perform this action'
-              : ((err.error?.message as string | undefined) ?? 'Failed to delete room. Please try again.');
+              : ((err.error?.message as string | undefined) ??
+                'Failed to delete room. Please try again.');
           this.roomDeleteError.set(msg);
         },
       });
@@ -228,12 +232,10 @@ export class RoomDetailFacade {
           consecutiveFailures++;
 
           if (isCritical || consecutiveFailures >= MAX_FAILURES) {
-            if (err.status === 404)
-              this.error.set('Room has been closed or no longer exists.');
+            if (err.status === 404) this.error.set('Room has been closed or no longer exists.');
             else if (err.status === 401 || err.status === 403)
               this.error.set('Session expired or access to this room was revoked.');
-            else
-              this.error.set(this.extractHeartbeatError(err));
+            else this.error.set(this.extractHeartbeatError(err));
           }
         } else {
           consecutiveFailures = 0;
@@ -258,11 +260,16 @@ export class RoomDetailFacade {
     }
 
     switch (err.status) {
-      case 401: return payloadMsg ?? 'Unauthorized room session.';
-      case 403: return payloadMsg ?? 'Access denied to this room.';
-      case 404: return payloadMsg ?? 'Room not found or session ended.';
-      case 500: return payloadMsg ?? 'Internal server error while sending keep-alive heartbeat.';
-      default:  return payloadMsg ?? `Heartbeat failed (Status ${err.status}).`;
+      case 401:
+        return payloadMsg ?? 'Unauthorized room session.';
+      case 403:
+        return payloadMsg ?? 'Access denied to this room.';
+      case 404:
+        return payloadMsg ?? 'Room not found or session ended.';
+      case 500:
+        return payloadMsg ?? 'Internal server error while sending keep-alive heartbeat.';
+      default:
+        return payloadMsg ?? `Heartbeat failed (Status ${err.status}).`;
     }
   }
 }

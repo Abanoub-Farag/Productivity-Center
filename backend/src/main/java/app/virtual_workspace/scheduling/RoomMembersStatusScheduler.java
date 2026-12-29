@@ -1,25 +1,21 @@
 package app.virtual_workspace.scheduling;
 
+import app.virtual_workspace.rooms.repositories.RoomMembersRepository;
 import java.time.Instant;
-
+import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
-import app.virtual_workspace.rooms.repositories.RoomMembersRepository;
-import lombok.RequiredArgsConstructor;
 
 @Component
 @RequiredArgsConstructor
 public class RoomMembersStatusScheduler {
-    
-    private final RoomMembersRepository roomMembersRepository;
 
-    @Scheduled(fixedRate = 30000)
-    public void disconnectNonActiveUsers(){
+  private final RoomMembersRepository roomMembersRepository;
 
-        Instant cutoff = Instant.now().minusSeconds(30);
-        roomMembersRepository.disconnectNonActiveUsers(cutoff);
+  @Scheduled(fixedRate = 30000)
+  public void disconnectNonActiveUsers() {
 
-    }
-
+    Instant cutoff = Instant.now().minusSeconds(30);
+    roomMembersRepository.disconnectNonActiveUsers(cutoff);
+  }
 }

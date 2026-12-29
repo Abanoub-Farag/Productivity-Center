@@ -24,7 +24,7 @@
   &--primary {
     background-color: var(--clr-action);
     color: var(--clr-action-text);
-    
+
     &:hover:not(:disabled) {
       background-color: var(--clr-action-hover);
       transform: translateY(-1px);

@@ -7,18 +7,17 @@ import app.virtual_workspace.rooms.repositories.RoomRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-
 @Service
 @RequiredArgsConstructor
 public class RoomAuthService {
 
-    private final UserAuthService userAuthService;
-    private final RoomRepository roomRepository;
+  private final UserAuthService userAuthService;
+  private final RoomRepository roomRepository;
 
-    public boolean isOwner(Long roomId) {
-        User user = userAuthService.getAuthenticatedUser();
-        Room room = roomRepository.getRoomById(roomId);
+  public boolean isOwner(Long roomId) {
+    User user = userAuthService.getAuthenticatedUser();
+    Room room = roomRepository.getRoomById(roomId);
 
-        return room.getUser().getId().equals(user.getId());
-    }
+    return room.getUser().getId().equals(user.getId());
+  }
 }

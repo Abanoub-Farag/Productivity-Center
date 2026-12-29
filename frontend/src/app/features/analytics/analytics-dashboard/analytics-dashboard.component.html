@@ -5,7 +5,6 @@
     <app-top-nav></app-top-nav>
 
     <main class="content-area">
-
       <!-- ── Page Header ──────────────────────────────────────────────────── -->
       <div class="page-header">
         <div class="page-header__left">
@@ -17,7 +16,8 @@
             *ngFor="let r of ranges"
             class="range-tab"
             [class.range-tab--active]="f.range() === r"
-            (click)="setRange(r)">
+            (click)="setRange(r)"
+          >
             {{ r }}
           </button>
         </div>
@@ -38,7 +38,6 @@
 
       <!-- ── Dashboard content ───────────────────────────────────────────── -->
       <ng-container *ngIf="!f.isLoading() && !f.error() && f.dashboard() as dash">
-
         <!-- ── Stat Cards ────────────────────────────────────────────────── -->
         <div class="stat-cards" *ngIf="f.timerSummary() as ts">
           <div class="stat-card">
@@ -69,22 +68,33 @@
             <div class="stat-card__header">
               <span class="stat-card__label">TASK COMPLETION</span>
             </div>
-            <div class="stat-card__value">{{ tk.completionRate | number:'1.0-0' }}%</div>
+            <div class="stat-card__value">{{ tk.completionRate | number: '1.0-0' }}%</div>
             <div class="stat-card__meta">{{ tk.completedTasks }} of {{ tk.totalTasks }} tasks</div>
           </div>
         </div>
 
         <!-- ── Main grid ─────────────────────────────────────────────────── -->
         <div class="main-grid">
-
           <!-- LEFT: Where your time goes ─────────────────────────────────── -->
           <section class="card card--time-dist" *ngIf="f.perRoom().length > 0">
             <h2 class="card__title">Where your time goes</h2>
-            <p class="card__subtitle">Share of focus hours · {{ f.range() === '7D' ? 'last 7 days' : f.range() === '30D' ? 'last 30 days' : 'last 90 days' }}</p>
+            <p class="card__subtitle">
+              Share of focus hours ·
+              {{
+                f.range() === '7D'
+                  ? 'last 7 days'
+                  : f.range() === '30D'
+                    ? 'last 30 days'
+                    : 'last 90 days'
+              }}
+            </p>
 
             <!-- Room list -->
             <div class="room-list">
-              <div class="room-row" *ngFor="let room of f.perRoom(); let i = index; trackBy: trackByRoomId">
+              <div
+                class="room-row"
+                *ngFor="let room of f.perRoom(); let i = index; trackBy: trackByRoomId"
+              >
                 <span class="room-dot" [style.background]="f.roomColor(i)"></span>
                 <span class="room-name">{{ room.roomName }}</span>
                 <span class="room-hours">{{ f.formatHours(room.focusSeconds) }}</span>
@@ -94,14 +104,17 @@
 
             <!-- Per-room progress bars -->
             <div class="room-bars">
-              <div class="room-bar-row" *ngFor="let room of f.perRoom(); let i = index; trackBy: trackByRoomId">
+              <div
+                class="room-bar-row"
+                *ngFor="let room of f.perRoom(); let i = index; trackBy: trackByRoomId"
+              >
                 <span class="room-bar-name">{{ room.roomName }}</span>
                 <div class="room-bar-track">
                   <div
                     class="room-bar-fill"
                     [style.width.%]="f.roomPercent(room.focusSeconds)"
-                    [style.background]="f.roomColor(i)">
-                  </div>
+                    [style.background]="f.roomColor(i)"
+                  ></div>
                 </div>
                 <span class="room-bar-pct">{{ f.roomPercent(room.focusSeconds) }}%</span>
               </div>
@@ -110,7 +123,6 @@
 
           <!-- CENTER: Task Metrics + Pending Tasks ────────────────────────── -->
           <div class="center-col">
-
             <!-- Task summary cards -->
             <section class="card card--task-summary" *ngIf="f.taskSummary() as tk">
               <h2 class="card__title">Tasks overview</h2>
@@ -128,7 +140,7 @@
                   <span class="task-metric__label">Pending</span>
                 </div>
                 <div class="task-metric task-metric--purple">
-                  <span class="task-metric__num">{{ tk.completionRate | number:'1.0-0' }}%</span>
+                  <span class="task-metric__num">{{ tk.completionRate | number: '1.0-0' }}%</span>
                   <span class="task-metric__label">Rate</span>
                 </div>
               </div>
@@ -136,7 +148,7 @@
               <div class="completion-bar-wrap">
                 <div class="completion-bar-label">
                   <span>Completion rate</span>
-                  <span>{{ tk.completionRate | number:'1.1-1' }}%</span>
+                  <span>{{ tk.completionRate | number: '1.1-1' }}%</span>
                 </div>
                 <div class="completion-bar-track">
                   <div class="completion-bar-fill" [style.width.%]="tk.completionRate"></div>
@@ -149,7 +161,10 @@
               <h2 class="card__title">Oldest pending tasks</h2>
               <p class="card__subtitle">Tasks waiting the longest for your attention</p>
               <ul class="pending-list">
-                <li class="pending-item" *ngFor="let task of f.oldestTasks(); trackBy: trackByTaskId">
+                <li
+                  class="pending-item"
+                  *ngFor="let task of f.oldestTasks(); trackBy: trackByTaskId"
+                >
                   <span class="pending-item__dot"></span>
                   <div class="pending-item__body">
                     <span class="pending-item__title">{{ task.title }}</span>
@@ -158,7 +173,6 @@
                 </li>
               </ul>
             </section>
-
           </div>
 
           <!-- RIGHT: Focus summary ────────────────────────────────────────── -->
@@ -181,22 +195,25 @@
               </div>
               <div class="focus-stat">
                 <span class="focus-stat__label">Longest session</span>
-                <span class="focus-stat__value accent">{{ f.formatSeconds(ts.longestSessionSeconds) }}</span>
+                <span class="focus-stat__value accent">{{
+                  f.formatSeconds(ts.longestSessionSeconds)
+                }}</span>
               </div>
             </div>
 
             <!-- Per-room sessions breakdown -->
             <div class="room-session-list" *ngIf="f.perRoom().length > 0">
               <h3 class="room-session-title">Sessions by room</h3>
-              <div class="room-session-row"
-                *ngFor="let room of f.perRoom(); let i = index; trackBy: trackByRoomId">
+              <div
+                class="room-session-row"
+                *ngFor="let room of f.perRoom(); let i = index; trackBy: trackByRoomId"
+              >
                 <span class="room-session-dot" [style.background]="f.roomColor(i)"></span>
                 <span class="room-session-name">{{ room.roomName }}</span>
                 <span class="room-session-count">{{ room.sessionCount }}</span>
               </div>
             </div>
           </section>
-
         </div>
 
         <!-- ── Daily Tasks Breakdown ─────────────────────────────────────── -->
@@ -215,15 +232,21 @@
               </thead>
               <tbody>
                 <tr *ngFor="let day of f.dailyTasks()">
-                  <td>{{ day.date | date:'MMM d' }}</td>
-                  <td><span class="badge badge--blue">{{ day.created }}</span></td>
-                  <td><span class="badge badge--green">{{ day.completed }}</span></td>
+                  <td>{{ day.date | date: 'MMM d' }}</td>
+                  <td>
+                    <span class="badge badge--blue">{{ day.created }}</span>
+                  </td>
+                  <td>
+                    <span class="badge badge--green">{{ day.completed }}</span>
+                  </td>
                   <td>
                     <span
                       class="badge"
                       [class.badge--green]="day.completed >= day.created"
-                      [class.badge--red]="day.completed < day.created">
-                      {{ day.completed - day.created >= 0 ? '+' : '' }}{{ day.completed - day.created }}
+                      [class.badge--red]="day.completed < day.created"
+                    >
+                      {{ day.completed - day.created >= 0 ? '+' : ''
+                      }}{{ day.completed - day.created }}
                     </span>
                   </td>
                 </tr>
@@ -231,9 +254,7 @@
             </table>
           </div>
         </section>
-
       </ng-container>
-
     </main>
   </div>
 </div>

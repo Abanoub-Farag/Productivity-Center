@@ -2,12 +2,12 @@ export enum MemberStatus {
   ONLINE = 'ONLINE',
   OFFLINE = 'OFFLINE',
   AWAY = 'AWAY',
-  BUSY = 'BUSY'
+  BUSY = 'BUSY',
 }
 
 export enum MemberRole {
   HOST = 'HOST',
-  MEMBER = 'MEMBER'
+  MEMBER = 'MEMBER',
 }
 
 export interface RoomMember {

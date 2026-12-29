@@ -33,7 +33,8 @@ export class TaskFacade {
     this.isTasksLoading.set(true);
     this.tasksError.set(null);
 
-    this.taskService.getTasks()
+    this.taskService
+      .getTasks()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
@@ -54,13 +55,12 @@ export class TaskFacade {
     this.updatingTaskId.set(task.id);
     this.taskUpdateError.set(null);
     this.tasks.update((list) =>
-      list.map((t) =>
-        t.id === task.id ? { ...t, isCompleted: updatedStatus } : t,
-      ),
+      list.map((t) => (t.id === task.id ? { ...t, isCompleted: updatedStatus } : t)),
     );
 
     const payload: UpdateTaskRequest = { title: task.title, isCompleted: updatedStatus };
-    this.taskService.updateTask(task.id, payload)
+    this.taskService
+      .updateTask(task.id, payload)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => this.updatingTaskId.set(null),
@@ -70,9 +70,7 @@ export class TaskFacade {
           this.updatingTaskId.set(null);
           // Roll back optimistic update.
           this.tasks.update((list) =>
-            list.map((t) =>
-              t.id === task.id ? { ...t, isCompleted: task.isCompleted } : t,
-            ),
+            list.map((t) => (t.id === task.id ? { ...t, isCompleted: task.isCompleted } : t)),
           );
         },
       });
@@ -89,12 +87,17 @@ export class TaskFacade {
     this.editingTaskTitle.set('');
   }
 
-  setEditingTaskTitle(title: string): void { this.editingTaskTitle.set(title); }
+  setEditingTaskTitle(title: string): void {
+    this.editingTaskTitle.set(title);
+  }
 
   saveTaskTitle(task: TaskData): void {
     const newTitle = this.editingTaskTitle().trim();
     if (!newTitle) return;
-    if (newTitle === task.title) { this.cancelEditTask(); return; }
+    if (newTitle === task.title) {
+      this.cancelEditTask();
+      return;
+    }
 
     const previousTitle = task.title;
     this.updatingTaskId.set(task.id);
@@ -108,7 +111,8 @@ export class TaskFacade {
       title: newTitle,
       isCompleted: task.isCompleted,
     };
-    this.taskService.updateTask(task.id, payload)
+    this.taskService
+      .updateTask(task.id, payload)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => this.updatingTaskId.set(null),
@@ -127,21 +131,24 @@ export class TaskFacade {
     const text = this.newTaskText().trim();
     if (!text) return;
     this.newTaskText.set('');
-    this.taskService.createTask({ title: text, isCompleted: false })
+    this.taskService
+      .createTask({ title: text, isCompleted: false })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => this.fetchTasks(),
-        error: (err: HttpErrorResponse) =>
-          console.error('Failed to create task', err),
+        error: (err: HttpErrorResponse) => console.error('Failed to create task', err),
       });
   }
 
-  setNewTaskText(text: string): void { this.newTaskText.set(text); }
+  setNewTaskText(text: string): void {
+    this.newTaskText.set(text);
+  }
 
   deleteTask(taskId: number): void {
     this.updatingTaskId.set(taskId);
     this.taskUpdateError.set(null);
-    this.taskService.deleteTask(taskId)
+    this.taskService
+      .deleteTask(taskId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {

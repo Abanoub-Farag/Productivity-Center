@@ -1,14 +1,5 @@
-import {
-  Component,
-  inject,
-  ChangeDetectionStrategy,
-} from '@angular/core';
-import {
-  FormBuilder,
-  Validators,
-  ReactiveFormsModule,
-  AbstractControl,
-} from '@angular/forms';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { FormBuilder, Validators, ReactiveFormsModule, AbstractControl } from '@angular/forms';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthFacade } from '../services/auth.facade';
@@ -29,19 +20,25 @@ export class LoginComponent {
   readonly themeService = inject(ThemeService);
 
   readonly loginForm = this.fb.group({
-    email:      ['', [Validators.required, Validators.email]],
-    password:   ['', [Validators.required]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required]],
     rememberMe: [false],
   });
 
-  get email(): AbstractControl { return this.loginForm.get('email')!; }
-  get password(): AbstractControl { return this.loginForm.get('password')!; }
+  get email(): AbstractControl {
+    return this.loginForm.get('email')!;
+  }
+  get password(): AbstractControl {
+    return this.loginForm.get('password')!;
+  }
 
   showError(ctrl: AbstractControl): boolean {
     return ctrl.invalid && (ctrl.dirty || ctrl.touched);
   }
 
-  togglePasswordVisibility(): void { this.facade.togglePassword(); }
+  togglePasswordVisibility(): void {
+    this.facade.togglePassword();
+  }
 
   onSubmit(): void {
     this.facade.login(this.loginForm, this.route.snapshot);
