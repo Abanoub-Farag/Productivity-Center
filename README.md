@@ -53,6 +53,33 @@ Productivity-Center/
 └── README.md                  # Project overview documentation
 ```
 
+## CI and local development
+
+CI runs on pushes to `main` and pull requests targeting `main`. Backend and frontend quality jobs run in parallel. After both succeed, the final job builds the backend and frontend Docker images. Images are built for validation and are not published.
+
+The backend job checks Spotless formatting, compiles, runs JUnit tests and packages the Spring Boot JAR. Install JDK 21 and run these commands from the repository root.
+
+| Task | Command |
+| --- | --- |
+| Format Java sources | `./backend/mvnw -f backend/pom.xml spotless:apply` |
+| Check Java formatting | `./backend/mvnw -f backend/pom.xml spotless:check` |
+| Run backend tests | `./backend/mvnw -f backend/pom.xml test` |
+| Build the backend JAR | `./backend/mvnw -f backend/pom.xml package` |
+
+Backend tests use an isolated in-memory H2 database and Hibernate schema creation. Production Flyway migrations are not exercised by this test configuration.
+
+The frontend job installs the lockfile dependencies, checks Prettier formatting, runs Vitest through Angular CLI and builds the production application. Use Node.js 22.23.4 and run these commands from `frontend/`.
+
+```bash
+npm ci
+npm run format        # Fix formatting
+npm run format:check  # Check formatting
+npm test -- --watch=false
+npm run build
+```
+
+If formatting fails, run the corresponding format command, review the changes and rerun the check. To reproduce the final CI job from the repository root, run `docker build --tag productivity-center-backend:ci ./backend` and `docker build --tag productivity-center-frontend:ci ./frontend`.
+
 ## Subproject Documentation
 
 - Backend details, configurations, and API endpoints: [backend/README.md](backend/README.md)
